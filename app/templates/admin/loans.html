@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Management | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div class="d-flex align-items-center">
+
+            <img src="{{ url_for('static', filename='images/BANK_LOGO.jpg') }}"
+                 alt="Martoquinz Bank"
+                 style="width:65px;height:65px;object-fit:contain;"
+                 class="me-3">
+
+            <div>
+                <h3 class="fw-bold mb-1">Loan Management</h3>
+                <p class="text-muted mb-0">
+                    Review and monitor customer loan applications.
+                </p>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('main.admin_dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- LOAN STATISTICS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Applications</p>
+                    <h3 class="fw-bold">{{ loans|length }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Pending Applications</p>
+                    <h3 class="fw-bold text-warning">
+                        {{ loans|selectattr("status", "equalto", "PENDING")|list|length }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Approved Loans</p>
+                    <h3 class="fw-bold text-success">
+                        {{ loans|selectattr("status", "equalto", "APPROVED")|list|length }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Rejected Applications</p>
+                    <h3 class="fw-bold text-danger">
+                        {{ loans|selectattr("status", "equalto", "REJECTED")|list|length }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Search Loan Applications</h5>
+
+            <form method="GET">
+
+                <div class="row g-3">
+
+                    <div class="col-md-5">
+                        <label class="form-label">Loan Application ID</label>
+
+                        <input type="text"
+                               name="search"
+                               class="form-control"
+                               value="{{ search }}"
+                               placeholder="Enter loan ID">
+                    </div>
+
+                    <div class="col-md-5">
+                        <label class="form-label">Application Status</label>
+
+                        <select name="status" class="form-select">
+
+                            <option value="">All Statuses</option>
+
+                            {% for item in ["PENDING", "APPROVED", "REJECTED", "ACTIVE", "COMPLETED"] %}
+
+                                <option value="{{ item }}"
+                                    {% if selected_status == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search me-1"></i>
+                            Search
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <a href="{{ url_for('main.admin_loans') }}"
+                       class="btn btn-sm btn-outline-secondary">
+                        Clear Filters
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOAN APPLICATIONS TABLE -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Loan Applications Register</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Customer ID</th>
+                            <th>Account ID</th>
+                            <th>Principal</th>
+                            <th>Interest Rate</th>
+                            <th>Outstanding Balance</th>
+                            <th>Status</th>
+                            <th>Application Date</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for loan in loans %}
+
+                        <tr>
+
+                            <td class="fw-bold">
+                                #{{ loan.id }}
+                            </td>
+
+                            <td>{{ loan.user_id }}</td>
+
+                            <td>{{ loan.account_id }}</td>
+
+                            <td>
+                                KES {{ "{:,.2f}".format(loan.principal) }}
+                            </td>
+
+                            <td>{{ loan.interest_rate }}%</td>
+
+                            <td class="fw-semibold">
+                                KES {{ "{:,.2f}".format(loan.outstanding_balance) }}
+                            </td>
+
+                            <td>
+
+                                {% if loan.status == "PENDING" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% elif loan.status in ["APPROVED", "ACTIVE"] %}
+
+                                    <span class="badge bg-success">
+                                        {{ loan.status }}
+                                    </span>
+
+                                {% elif loan.status == "REJECTED" %}
+
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+
+                                {% elif loan.status == "COMPLETED" %}
+
+                                    <span class="badge bg-primary">
+                                        Completed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        {{ loan.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ loan.application_date.strftime('%d %b %Y') if loan.application_date else "N/A" }}
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td>
+
+                                {% if loan.status == "PENDING" %}
+
+                                    <div class="d-flex gap-2">
+
+                                        <form method="POST"
+                                              action="{{ url_for('main.approve_loan', loan_id=loan.id) }}"
+                                              onsubmit="return confirm('Approve this simulated loan application?');">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-success">
+                                                <i class="bi bi-check-circle me-1"></i>
+                                                Approve
+                                            </button>
+
+                                        </form>
+
+
+                                        <form method="POST"
+                                              action="{{ url_for('main.reject_loan', loan_id=loan.id) }}"
+                                              onsubmit="return confirm('Reject this simulated loan application?');">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger">
+                                                <i class="bi bi-x-circle me-1"></i>
+                                                Reject
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                {% elif loan.status == "APPROVED" %}
+
+                                    <span class="text-success small fw-semibold">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Approved
+                                    </span>
+
+                                {% elif loan.status == "REJECTED" %}
+
+                                    <span class="text-danger small fw-semibold">
+                                        <i class="bi bi-x-circle-fill"></i>
+                                        Rejected
+                                    </span>
+
+                                {% elif loan.status == "COMPLETED" %}
+
+                                    <span class="text-primary small fw-semibold">
+                                        Fully Repaid
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-muted small">
+                                        No action available
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="9"
+                                class="text-center text-muted py-4">
+
+                                <i class="bi bi-folder2-open fs-2 d-block mb-2"></i>
+
+                                No loan applications found.
+
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

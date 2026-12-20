@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Notification Details | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow rounded-4">
+
+                <div class="card-header bg-white p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h4 class="fw-bold mb-0">
+                            <i class="bi bi-bell-fill text-primary"></i>
+                            Notification Details
+                        </h4>
+
+                        <span class="badge bg-success">
+                            <i class="bi bi-check-circle"></i>
+                            READ
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <small class="text-muted">
+                            MARTOQUINZ BANK
+                        </small>
+
+                        <h5 class="fw-bold mt-2">
+                            Banking Notification
+                        </h5>
+
+                    </div>
+
+                    <div class="p-4 bg-light rounded-3 border">
+
+                        <p class="fs-5 mb-0">
+                            {{ notification.message }}
+                        </p>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <small class="text-muted">
+                            <i class="bi bi-clock"></i>
+                            Received:
+
+                            {% if notification.created_at %}
+                                {{ notification.created_at.strftime('%d %B %Y, %I:%M %p') }}
+                            {% else %}
+                                Date unavailable
+                            {% endif %}
+
+                        </small>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <span class="badge bg-success">
+                            Notification successfully read
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white p-4">
+
+                    <a href="{{ url_for('main.customer_notifications') }}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Notifications
+
+                    </a>
+
+                    <a href="{{ url_for('main.dashboard') }}"
+                       class="btn btn-outline-secondary ms-2">
+
+                        Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

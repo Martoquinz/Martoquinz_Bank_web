@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Registration | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-container register-container">
+
+        <div class="auth-heading">
+
+            <div class="auth-logo">M</div>
+
+            <h2>Open Your Account</h2>
+
+            <p>Create your Martoquinz Bank simulation profile.</p>
+
+        </div>
+
+
+        <form method="POST" action="{{ url_for('main.register') }}">
+
+            {{ form.hidden_tag() }}
+
+
+            <div class="mb-3">
+
+                {{ form.full_name.label(class="form-label") }}
+
+                {{ form.full_name(
+                    class="form-control",
+                    placeholder="Enter your full name"
+                ) }}
+
+                {% for error in form.full_name.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="mb-3">
+
+                {{ form.username.label(class="form-label") }}
+
+                {{ form.username(
+                    class="form-control",
+                    placeholder="Choose a username"
+                ) }}
+
+                {% for error in form.username.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="mb-3">
+
+                {{ form.email.label(class="form-label") }}
+
+                {{ form.email(
+                    class="form-control",
+                    placeholder="Enter your email"
+                ) }}
+
+                {% for error in form.email.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="mb-3">
+
+                {{ form.password.label(class="form-label") }}
+
+                {{ form.password(
+                    class="form-control",
+                    placeholder="Create a password"
+                ) }}
+
+                {% for error in form.password.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+            <div class="mb-3">
+    {{ form.national_id.label(class="form-label") }}
+    {{ form.national_id(class="form-control",
+       placeholder="Enter simulation ID reference") }}
+
+    {% for error in form.national_id.errors %}
+        <small class="text-danger">{{ error }}</small>
+    {% endfor %}
+</div>
+<div class="mb-3">
+    {{ form.phone.label(class="form-label") }}
+    {{ form.phone(class="form-control",
+       placeholder="0700000001") }}
+
+    {% for error in form.phone.errors %}
+        <small class="text-danger">{{ error }}</small>
+    {% endfor %}
+</div>
+
+
+            <div class="mb-4">
+
+                {{ form.confirm_password.label(class="form-label") }}
+
+                {{ form.confirm_password(
+                    class="form-control",
+                    placeholder="Confirm your password"
+                ) }}
+
+                {% for error in form.confirm_password.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            {{ form.submit(class="btn btn-gold w-100") }}
+
+        </form>
+
+
+        <div class="auth-footer">
+
+            <p>
+                Already registered?
+
+                <a href="{{ url_for('main.login') }}">
+                    Login here
+                </a>
+            </p>
+
+            <a href="{{ url_for('main.index') }}">
+                Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

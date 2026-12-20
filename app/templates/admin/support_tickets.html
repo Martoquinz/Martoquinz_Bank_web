@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Support Case Management | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <span class="section-label">CUSTOMER SERVICE MANAGEMENT</span>
+            <h2 class="mb-1">Support Case Inbox</h2>
+            <p class="text-muted mb-0">
+                Review and manage customer banking issues.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.admin_dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>
+            Admin Dashboard
+        </a>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        {% set open_count = cases|selectattr("0.status", "equalto", "OPEN")|list|length %}
+        {% set progress_count = cases|selectattr("0.status", "equalto", "IN_PROGRESS")|list|length %}
+        {% set awaiting_count = cases|selectattr("0.status", "equalto", "AWAITING_CUSTOMER")|list|length %}
+        {% set resolved_count = cases|selectattr("0.status", "equalto", "RESOLVED")|list|length %}
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <small class="text-muted">Open Cases</small>
+                    <h3 class="text-warning">{{ open_count }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <small class="text-muted">In Progress</small>
+                    <h3 class="text-primary">{{ progress_count }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <small class="text-muted">Awaiting Customer</small>
+                    <h3 class="text-info">{{ awaiting_count }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <small class="text-muted">Resolved</small>
+                    <h3 class="text-success">{{ resolved_count }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CASE TABLE -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">All Customer Cases</h5>
+                <span class="badge bg-dark">
+                    {{ cases|length }} Total Cases
+                </span>
+            </div>
+
+            {% if cases %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Case ID</th>
+                            <th>Customer</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for ticket, customer in cases %}
+
+                        <tr>
+
+                            <td>
+                                <strong>#{{ ticket.id }}</strong>
+                            </td>
+
+                            <td>
+                                <strong>{{ customer.username }}</strong>
+                                <br>
+                                <small class="text-muted">
+                                    {{ customer.email }}
+                                </small>
+                            </td>
+
+                            <td>{{ ticket.subject }}</td>
+
+                            <td>
+                                {{ ticket.category|replace("_", " ")|title }}
+                            </td>
+
+                            <td>
+                                {{ ticket.created_at.strftime("%d %b %Y") }}
+                            </td>
+
+                            <td>
+
+                                {% if ticket.status == "OPEN" %}
+                                    <span class="badge bg-warning text-dark">Open</span>
+
+                                {% elif ticket.status == "IN_PROGRESS" %}
+                                    <span class="badge bg-primary">In Progress</span>
+
+                                {% elif ticket.status == "AWAITING_CUSTOMER" %}
+                                    <span class="badge bg-info text-dark">Awaiting Customer</span>
+
+                                {% elif ticket.status == "RESOLVED" %}
+                                    <span class="badge bg-success">Resolved</span>
+
+                                {% elif ticket.status == "CLOSED" %}
+                                    <span class="badge bg-secondary">Closed</span>
+
+                                {% else %}
+                                    <span class="badge bg-dark">{{ ticket.status }}</span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for('main.admin_support_ticket_detail', ticket_id=ticket.id) }}"
+   class="btn btn-sm btn-primary">
+
+    <i class="bi bi-eye me-1"></i>
+    View Case
+
+</a>
+<a href="{{ url_for(
+    'main.admin_support_ticket_detail',
+    ticket_id=ticket.id
+) }}" class="btn btn-sm btn-primary">
+    <i class="bi bi-chat-dots me-1"></i>
+    View Conversation
+</a>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <i class="bi bi-inbox text-muted"
+                   style="font-size: 60px;"></i>
+
+                <h4 class="mt-3">No Support Cases</h4>
+
+                <p class="text-muted">
+                    Customer support submissions will appear here.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

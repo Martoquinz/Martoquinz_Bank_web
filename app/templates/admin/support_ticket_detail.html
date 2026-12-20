@@ -1,0 +1,955 @@
+{% extends "base.html" %}
+
+{% block title %}Support Case #{{ ticket.id }} | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <span class="section-label">CUSTOMER SERVICE MANAGEMENT</span>
+
+            <h2 class="mb-1">
+                Support Case #{{ ticket.id }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Review and respond to the customer's banking issue.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.admin_support_tickets') }}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Support Inbox
+
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- CASE INFORMATION -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                        <h4 class="mb-0">
+                            {{ ticket.subject }}
+                        </h4>
+
+                        {% if ticket.status == "OPEN" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Open
+                            </span>
+
+                        {% elif ticket.status == "IN_PROGRESS" %}
+
+                            <span class="badge bg-primary">
+                                In Progress
+                            </span>
+
+                        {% elif ticket.status == "AWAITING_CUSTOMER" %}
+
+                            <span class="badge bg-info text-dark">
+                                Awaiting Customer
+                            </span>
+
+                        {% elif ticket.status == "RESOLVED" %}
+
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+
+                        {% elif ticket.status == "CLOSED" %}
+
+                            <span class="badge bg-secondary">
+                                Closed
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <hr>
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted">
+                                CASE REFERENCE
+                            </small>
+
+                            <p class="fw-bold">
+                                #{{ ticket.id }}
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted">
+                                CATEGORY
+                            </small>
+
+                            <p class="fw-bold">
+                                {{ ticket.category|replace("_", " ")|title }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            TRANSACTION REFERENCE
+                        </small>
+
+                        <p class="fw-bold">
+
+                            {{ ticket.transaction_reference or "Not provided" }}
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            CUSTOMER'S DESCRIPTION
+                        </small>
+
+                        <div class="bg-light rounded p-3 mt-2">
+
+                            <p class="mb-0"
+                               style="white-space: pre-wrap;">{{ ticket.message }}</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted">
+                            DATE SUBMITTED
+                        </small>
+
+                        <p class="mb-0 fw-semibold">
+                            {{ ticket.created_at.strftime("%d %B %Y, %H:%M") }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- ================================================= -->
+<!-- CUSTOMER BANKING INVESTIGATION WORKSPACE -->
+<!-- ================================================= -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-primary text-white py-3">
+        <h5 class="mb-0">
+            <i class="bi bi-search me-2"></i>
+            Customer Banking Investigation
+        </h5>
+    </div>
+
+    <div class="card-body p-4">
+
+        <!-- CUSTOMER PROFILE -->
+
+        <h6 class="fw-bold mb-3">
+            <i class="bi bi-person-vcard me-2"></i>
+            Customer Profile
+        </h6>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <small class="text-muted">Full Name</small>
+                <p class="fw-semibold">
+                    {{ customer_profile.full_name if customer_profile else "Not available" }}
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Simulated ID Number</small>
+                <p class="fw-semibold">
+                    {{ customer_profile.national_id if customer_profile else "Not available" }}
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Mobile Number</small>
+                <p class="fw-semibold">
+                    {{ customer_profile.phone if customer_profile else "Not available" }}
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">KYC Status</small>
+                <p>
+                    {% if customer_profile %}
+                        <span class="badge bg-info text-dark">
+                            {{ customer_profile.kyc_status }}
+                        </span>
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- BANK ACCOUNTS -->
+
+        <h6 class="fw-bold mb-3">
+            <i class="bi bi-bank me-2"></i>
+            Bank Accounts
+        </h6>
+
+        {% if customer_accounts %}
+
+            <div class="table-responsive mb-4">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Account Number</th>
+                            <th>Type</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for account in customer_accounts %}
+
+                            <tr>
+                                <td>{{ account.account_number }}</td>
+
+                                <td>
+                                    {{ account.account_type|title }}
+                                </td>
+
+                                <td>
+                                    KES {{ "{:,.2f}".format(account.balance or 0) }}
+                                </td>
+
+                                <td>
+                                    <span class="badge
+                                        {% if account.status == 'ACTIVE' %}
+                                            bg-success
+                                        {% elif account.status == 'SUSPENDED' %}
+                                            bg-danger
+                                        {% else %}
+                                            bg-secondary
+                                        {% endif %}">
+                                        {{ account.status }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-warning">
+                No bank accounts found for this customer.
+            </div>
+
+        {% endif %}
+
+        <hr>
+
+        <!-- MOBILE WALLET -->
+
+        <h6 class="fw-bold mb-3">
+            <i class="bi bi-phone me-2"></i>
+            Mobile Wallet
+        </h6>
+
+        {% if customer_wallet %}
+
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+                    <small class="text-muted">Wallet Number</small>
+                    <p class="fw-semibold">
+                        {{ customer_wallet.phone_number }}
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Wallet Balance</small>
+                    <p class="fw-semibold">
+                        KES {{ "{:,.2f}".format(customer_wallet.balance or 0) }}
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Wallet Status</small>
+                    <p>
+                        <span class="badge
+                            {% if customer_wallet.status == 'ACTIVE' %}
+                                bg-success
+                            {% else %}
+                                bg-danger
+                            {% endif %}">
+                            {{ customer_wallet.status }}
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-warning">
+                This customer does not currently have a registered mobile wallet.
+            </div>
+
+        {% endif %}
+
+        <hr>
+
+        <!-- LOANS -->
+
+        <h6 class="fw-bold mb-3">
+            <i class="bi bi-cash-stack me-2"></i>
+            Customer Loans
+        </h6>
+
+        {% if customer_loans %}
+
+            <div class="table-responsive mb-4">
+
+                <table class="table table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Principal</th>
+                            <th>Outstanding</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for loan in customer_loans %}
+
+                            <tr>
+                                <td>#{{ loan.id }}</td>
+
+                                <td>
+                                    KES {{ "{:,.2f}".format(loan.principal or 0) }}
+                                </td>
+
+                                <td>
+                                    KES {{ "{:,.2f}".format(loan.outstanding_balance or 0) }}
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        {{ loan.status }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-light border">
+                No loan records found.
+            </div>
+
+        {% endif %}
+
+        <hr>
+
+        <!-- RECENT TRANSACTIONS -->
+
+        <h6 class="fw-bold mb-3">
+            <i class="bi bi-arrow-left-right me-2"></i>
+            Recent Transactions
+        </h6>
+
+        {% if customer_transactions %}
+
+            <div class="table-responsive mb-4">
+
+                <table class="table table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in customer_transactions %}
+
+                            <tr>
+                                <td>{{ transaction.reference }}</td>
+
+                                <td>
+                                    {{ transaction.transaction_type|replace("_", " ")|title }}
+                                </td>
+
+                                <td>
+                                    KES {{ "{:,.2f}".format(transaction.amount or 0) }}
+                                </td>
+
+                                <td>
+                                    <span class="badge
+                                        {% if transaction.status == 'COMPLETED' %}
+                                            bg-success
+                                        {% elif transaction.status == 'PENDING' %}
+                                            bg-warning text-dark
+                                        {% else %}
+                                            bg-danger
+                                        {% endif %}">
+                                        {{ transaction.status }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ transaction.created_at.strftime("%d %b %Y") }}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-light border">
+                No transaction records found.
+            </div>
+
+        {% endif %}
+
+        <hr>
+
+        <!-- ADMINISTRATIVE AUDIT HISTORY -->
+
+        <h6 class="fw-bold mb-3">
+            <i class="bi bi-shield-check me-2"></i>
+            Account Administrative History
+        </h6>
+
+        {% if customer_audit_logs %}
+
+            <div class="table-responsive">
+
+                <table class="table table-sm table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Account</th>
+                            <th>Action</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for log in customer_audit_logs %}
+
+                            <tr>
+                                <td>{{ log.account.account_number }}</td>
+                                <td>{{ log.action }}</td>
+                                <td>{{ log.reason }}</td>
+                                <td>
+                                    {{ log.created_at.strftime("%d %b %Y") }}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-light border mb-0">
+                No administrative account actions recorded.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+           <!-- ================================================= -->
+<!-- CUSTOMER CONVERSATION HISTORY -->
+<!-- ================================================= -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-dark text-white py-3">
+
+        <h5 class="mb-0">
+            <i class="bi bi-chat-dots me-2"></i>
+            Customer Conversation
+        </h5>
+
+    </div>
+
+    <div class="card-body p-4">
+
+        <!-- ORIGINAL CUSTOMER COMPLAINT -->
+
+        <div class="mb-4">
+
+            <div class="d-flex justify-content-between mb-2">
+
+                <strong class="text-success">
+                    <i class="bi bi-person-circle me-2"></i>
+                    Original Customer Complaint
+                </strong>
+
+                <small class="text-muted">
+                    {{ ticket.created_at.strftime("%d %b %Y, %H:%M") }}
+                </small>
+
+            </div>
+
+            <div class="bg-light rounded p-3">
+
+                <p class="mb-0"
+                   style="white-space: pre-wrap;">{{ ticket.message }}</p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- CONVERSATION MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                {% if message.sender_role == "ADMIN" %}
+
+                    <div class="d-flex justify-content-end mb-3">
+
+                        <div class="bg-primary text-white rounded-3 p-3"
+                             style="max-width:85%;">
+
+                            <strong>
+                                <i class="bi bi-shield-check me-1"></i>
+                                Administrator
+                            </strong>
+
+                            <p class="mb-2 mt-2"
+                               style="white-space:pre-wrap;">{{ message.message }}</p>
+
+                            <small class="text-white-50">
+
+                                {{ message.created_at.strftime("%d %b %Y, %H:%M") }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="d-flex justify-content-start mb-3">
+
+                        <div class="bg-light border rounded-3 p-3"
+                             style="max-width:85%;">
+
+                            <strong class="text-success">
+
+                                <i class="bi bi-person-circle me-1"></i>
+                                Customer
+
+                            </strong>
+
+                            <p class="mb-2 mt-2"
+                               style="white-space:pre-wrap;">{{ message.message }}</p>
+
+                            <small class="text-muted">
+
+                                {{ message.created_at.strftime("%d %b %Y, %H:%M") }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="text-center text-muted py-3">
+
+                <i class="bi bi-chat-square-text fs-2"></i>
+
+                <p class="mt-2 mb-0">
+                    No additional conversation messages yet.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+            <!-- ADMIN RESPONSE FORM -->
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h5 class="mb-3">
+                        <i class="bi bi-reply me-2"></i>
+                        Respond to Customer
+                    </h5>
+
+                    <form method="POST">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Update Case Status
+                            </label>
+
+                            <select name="status"
+                                    class="form-select"
+                                    required>
+
+                                {% for status in allowed_statuses %}
+
+                                    <option value="{{ status }}"
+                                        {% if ticket.status == status %}selected{% endif %}>
+
+                                        {{ status.replace("_", " ")|title }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Administrator Response
+                            </label>
+
+                            <textarea name="admin_response"
+                                      class="form-control"
+                                      rows="6"
+                                      maxlength="5000"
+                                      placeholder="Explain the investigation findings or action taken..."></textarea>
+
+                            <small class="text-muted">
+                                Leave blank if you only want to update the case status.
+                            </small>
+
+                        </div>
+                        <!-- PRIVATE INVESTIGATION NOTE -->
+
+<div class="mb-3 mt-4">
+
+    <label class="form-label fw-semibold text-warning">
+        <i class="bi bi-shield-lock me-2"></i>
+        Private Investigation Note
+    </label>
+
+    <textarea
+        name="internal_note"
+        class="form-control"
+        rows="4"
+        maxlength="5000"
+        placeholder="Record internal investigation findings. This note is only visible to administrators."
+    ></textarea>
+
+    <small class="text-muted">
+        Confidential: this information will not be shared with the customer.
+    </small>
+
+</div>
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+
+                            <i class="bi bi-send me-2"></i>
+                            Submit Case Update
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER INFORMATION -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h5 class="mb-4">
+                        <i class="bi bi-person-circle me-2"></i>
+                        Customer Information
+                    </h5>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            CUSTOMER USERNAME
+                        </small>
+
+                        <p class="fw-bold mb-0">
+                            {{ customer.username }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            EMAIL ADDRESS
+                        </small>
+
+                        <p class="fw-bold mb-0">
+                            {{ customer.email }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            CUSTOMER ID
+                        </small>
+
+                        <p class="fw-bold mb-0">
+                            {{ customer.id }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            ACCOUNT CREATED
+                        </small>
+
+                        <p class="fw-bold mb-0">
+                            {{ customer.created_at.strftime("%d %B %Y") }}
+                        </p>
+
+                    </div>
+
+
+                    <hr>
+
+                    <div class="alert alert-info mb-0">
+
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        All case updates are recorded in the
+                        support system and a notification is
+                        sent to the customer.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- PRIVATE INVESTIGATION NOTES -->
+<div class="card shadow-sm border-0 mt-4">
+
+    <div class="card-header bg-warning-subtle py-3">
+        <h5 class="mb-0">
+            <i class="bi bi-shield-lock me-2"></i>
+            Private Investigation Notes
+            <span class="badge bg-warning text-dark ms-2">
+                ADMIN ONLY
+            </span>
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        {% if internal_notes %}
+
+            {% for note in internal_notes %}
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="d-flex justify-content-between flex-wrap mb-2">
+
+                        <strong>
+                            <i class="bi bi-person-badge me-1"></i>
+                            {{ note.administrator.username }}
+                        </strong>
+
+                        <small class="text-muted">
+                            {{ note.created_at.strftime("%d %b %Y, %H:%M") }}
+                        </small>
+
+                    </div>
+
+                    <p class="mb-0" style="white-space: pre-wrap;">{{ note.note }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="text-muted text-center py-3">
+                <i class="bi bi-journal-text fs-3 d-block mb-2"></i>
+                No private investigation notes have been recorded.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- SUPPORT ADMINISTRATOR ACTIVITY HISTORY -->
+<div class="card shadow-sm border-0 mt-4">
+
+    <div class="card-header bg-dark text-white py-3">
+
+        <h5 class="mb-0">
+            <i class="bi bi-clock-history me-2"></i>
+            Support Administrator Activity History
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if support_audit_logs %}
+
+            {% for log in support_audit_logs %}
+
+                <div class="border-start border-3 ps-3 pb-3 mb-3">
+
+                    <div class="d-flex justify-content-between flex-wrap">
+
+                        <strong>
+                            {{ log.action.replace("_", " ")|title }}
+                        </strong>
+
+                        <small class="text-muted">
+                            {{ log.created_at.strftime("%d %b %Y, %H:%M") }}
+                        </small>
+
+                    </div>
+
+                    <p class="mb-1">
+                        {{ log.details }}
+                    </p>
+
+                    <small class="text-muted">
+                        Administrator:
+                        {{ log.administrator.username }}
+                    </small>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="text-muted text-center py-3">
+                No administrator activity has been recorded yet.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

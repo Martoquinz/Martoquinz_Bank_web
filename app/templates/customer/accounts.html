@@ -1,0 +1,278 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Accounts | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-welcome">
+
+            <div>
+
+                <span class="section-label">ACCOUNT MANAGEMENT</span>
+
+                <h2>My Bank Accounts</h2>
+
+                <p>
+                    View, fund and manage your Martoquinz Bank accounts.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('main.apply_account') }}"
+               class="btn btn-primary">
+
+                <i class="bi bi-plus-circle"></i>
+                Open New Account
+
+            </a>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            {% if accounts %}
+
+                {% for account in accounts %}
+
+                    <div class="col-lg-6">
+
+                        <div class="dashboard-content-card account-display-card">
+
+                            <!-- ACCOUNT HEADER -->
+
+                            <div class="d-flex justify-content-between align-items-start">
+
+                                <div>
+
+                                    <span class="section-label">
+                                        {{ account.account_type|upper }} ACCOUNT
+                                    </span>
+
+                                    <h4 class="mt-2">
+                                        {{ account.account_number }}
+                                    </h4>
+
+                                </div>
+
+                                {% if account.status.upper() == "ACTIVE" %}
+
+                                    <span class="status-badge status-active">
+                                        Active
+                                    </span>
+
+                                {% elif account.status.upper() == "PENDING" %}
+
+                                    <span class="status-badge status-pending">
+                                        Pending
+                                    </span>
+
+                                {% elif account.status.upper() == "AWAITING_APPROVAL" %}
+
+                                    <span class="badge bg-info text-dark">
+                                        Awaiting Approval
+                                    </span>
+
+                                {% elif account.status.upper() == "REJECTED" %}
+
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+
+                                {% elif account.status.upper() == "SUSPENDED" %}
+
+                                    <span class="badge bg-secondary">
+                                        Suspended
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-inactive">
+                                        {{ account.status|title }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <hr>
+
+
+                            <!-- ACCOUNT BALANCE -->
+
+                            <p class="text-muted mb-1">
+                                Account Balance
+                            </p>
+
+                            <h3 class="account-balance">
+                                KES {{ "{:,.2f}".format(account.balance) }}
+                            </h3>
+
+
+                            <!-- OPENING DEPOSIT REQUIREMENT -->
+
+                            {% if account.status.upper() == "PENDING" %}
+
+                                <div class="alert alert-warning mt-3">
+
+                                    <h6>
+                                        <i class="bi bi-exclamation-circle"></i>
+                                        Opening Deposit Required
+                                    </h6>
+
+                                    <p class="mb-1">
+                                        Minimum required:
+                                        <strong>
+                                            KES {{ "{:,.2f}".format(account.minimum_opening_deposit) }}
+                                        </strong>
+                                    </p>
+
+                                    <p class="mb-2">
+
+                                        Remaining amount:
+
+                                        <strong>
+                                            KES {{ "{:,.2f}".format(
+                                                [account.minimum_opening_deposit - account.balance, 0]|max
+                                            ) }}
+                                        </strong>
+
+                                    </p>
+
+                                    <a href="{{ url_for('main.opening_deposit', account_id=account.id) }}"
+                                       class="btn btn-primary btn-sm w-100">
+
+                                        <i class="bi bi-wallet2"></i>
+                                        Complete Opening Deposit
+
+                                    </a>
+
+                                </div>
+
+                            {% elif account.status.upper() == "AWAITING_APPROVAL" %}
+
+                                <div class="alert alert-info mt-3 mb-0">
+
+                                    <h6>
+                                        <i class="bi bi-clock-history"></i>
+                                        Deposit Requirement Completed
+                                    </h6>
+
+                                    Your minimum opening deposit has been received.
+
+                                    Your application is awaiting administrator approval.
+
+                                </div>
+
+                            {% elif account.status.upper() == "ACTIVE" %}
+
+                                <div class="alert alert-success mt-3 mb-0">
+
+                                    <i class="bi bi-check-circle"></i>
+
+                                    Your account is active and ready for banking transactions.
+
+                                </div>
+
+                            {% elif account.status.upper() == "REJECTED" %}
+
+                                <div class="alert alert-danger mt-3 mb-0">
+
+                                    Your account application was not approved.
+                                    Please check your notifications for the reason.
+
+                                </div>
+
+                            {% elif account.status.upper() == "SUSPENDED" %}
+
+                                <div class="alert alert-secondary mt-3 mb-0">
+
+                                    This account is currently suspended.
+                                    Please contact bank support.
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- ACCOUNT FOOTER -->
+
+                            <div class="account-card-footer mt-3">
+
+                                <small>
+
+                                    Applied:
+                                    {{ account.created_at.strftime('%d %b %Y') }}
+
+                                </small>
+
+                                <a href="{{ url_for('main.account_details', account_id=account.id) }}"
+                                   class="btn btn-outline-primary btn-sm">
+
+                                    View Details
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="col-12">
+
+                    <div class="dashboard-content-card dashboard-empty-state">
+
+                        <i class="bi bi-wallet2"></i>
+
+                        <h4>No Bank Accounts Found</h4>
+
+                        <p>
+                            You have not opened any accounts yet.
+                        </p>
+
+                        <a href="{{ url_for('main.apply_account') }}"
+                           class="btn btn-primary">
+
+                            Open Your First Account
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- BACK BUTTON -->
+
+        <div class="mt-4">
+
+            <a href="{{ url_for('main.dashboard') }}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

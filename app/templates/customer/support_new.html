@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Support Case | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0">
+                        <i class="bi bi-headset"></i>
+                        Customer Support Centre
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-4">
+                        Submit your banking issue or service request.
+                        Our customer service team will review your case
+                        and provide feedback.
+                    </p>
+
+                    <form method="POST">
+
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            {{ form.category.label(class="form-label fw-semibold") }}
+
+                            {{ form.category(class="form-select") }}
+
+                            {% for error in form.category.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.subject.label(class="form-label fw-semibold") }}
+
+                            {{ form.subject(class="form-control", placeholder="Briefly describe your issue") }}
+
+                            {% for error in form.subject.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.transaction_reference.label(class="form-label fw-semibold") }}
+
+                            {{ form.transaction_reference(class="form-control", placeholder="Optional simulated transaction reference") }}
+
+                            {% for error in form.transaction_reference.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form.message.label(class="form-label fw-semibold") }}
+
+                            {{ form.message(class="form-control", rows="6", placeholder="Explain your issue in detail...") }}
+
+                            {% for error in form.message.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a href="{{ url_for('main.dashboard') }}"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+
+                            {{ form.submit(class="btn btn-primary px-4") }}
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

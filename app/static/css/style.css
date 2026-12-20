@@ -1,0 +1,2263 @@
+:root {
+
+    --navy: #101d35;
+    --navy-light: #1b2e4d;
+    --gold: #d6ad55;
+    --light-bg: #f5f7fa;
+    --text-dark: #263247;
+
+}
+
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-dark);
+    line-height: 1.7;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+/* SIMULATION BANNER */
+
+.simulation-banner {
+
+    background: var(--gold);
+    color: var(--navy);
+    text-align: center;
+    padding: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+}
+
+
+/* NAVIGATION */
+
+.main-navbar {
+
+    background: var(--navy);
+    padding: 18px 0;
+
+}
+
+
+.navbar-brand {
+
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+}
+
+
+.navbar-brand span:last-child {
+
+    color: var(--gold);
+
+}
+
+
+.nav-link {
+
+    color: white !important;
+    margin: 0 8px;
+    font-size: 14px;
+
+}
+
+
+.nav-link:hover {
+
+    color: var(--gold) !important;
+
+}
+
+
+/* BUTTONS */
+
+.btn-gold {
+
+    background: var(--gold);
+    color: var(--navy);
+    border: 1px solid var(--gold);
+    font-weight: bold;
+    padding: 11px 24px;
+
+}
+
+
+.btn-gold:hover {
+
+    background: #c49b42;
+    color: var(--navy);
+
+}
+
+
+.btn-dark-blue {
+
+    background: var(--navy);
+    color: white;
+    padding: 12px 25px;
+
+}
+
+
+.btn-dark-blue:hover {
+
+    background: var(--gold);
+    color: var(--navy);
+
+}
+
+
+/* HERO */
+
+.hero-section {
+
+    background: linear-gradient(
+        120deg,
+        var(--navy),
+        var(--navy-light)
+    );
+
+    color: white;
+    padding: 100px 0;
+
+}
+
+
+.hero-label,
+.section-label {
+
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+}
+
+
+.hero-section h1 {
+
+    font-size: 52px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 20px 0;
+
+}
+
+
+.hero-section h1 span {
+
+    color: var(--gold);
+
+}
+
+
+.hero-description {
+
+    font-size: 17px;
+    color: #d7deeb;
+    max-width: 570px;
+    margin-bottom: 30px;
+
+}
+
+
+.hero-buttons {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+}
+
+
+.hero-features {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+    font-size: 13px;
+    color: #e0e6ef;
+
+}
+
+
+/* HERO BANK CARD */
+
+.hero-card {
+
+    background: linear-gradient(
+        145deg,
+        #263a59,
+        #101d35
+    );
+
+    border: 1px solid #53647b;
+    border-radius: 18px;
+    padding: 35px;
+    min-height: 350px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+
+}
+
+
+.card-top {
+
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+
+}
+
+
+.card-top h3 {
+
+    font-size: 22px;
+    margin-top: 8px;
+
+}
+
+
+.card-middle {
+
+    margin-top: 65px;
+
+}
+
+
+.card-circle {
+
+    width: 45px;
+    height: 45px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    margin-bottom: 20px;
+
+}
+
+
+.card-middle h2 {
+
+    font-size: 25px;
+
+}
+
+
+.card-middle p {
+
+    color: #c5cfdd;
+
+}
+
+
+.card-bottom {
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 35px;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 1px;
+
+}
+
+
+/* TRUST SECTION */
+
+.trust-section {
+
+    background: white;
+    padding: 35px 0;
+
+}
+
+
+.trust-section h3 {
+
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 20px;
+
+}
+
+
+.trust-section p {
+
+    color: #788395;
+    margin-bottom: 0;
+
+}
+
+
+/* GENERAL SECTIONS */
+
+.section-padding {
+
+    padding: 85px 0;
+
+}
+
+
+.about-section h2,
+.section-heading h2,
+.access-box h2,
+.contact-section h2 {
+
+    color: var(--navy);
+    font-size: 35px;
+    font-weight: bold;
+    margin: 15px 0 20px;
+
+}
+
+
+.about-section p {
+
+    color: #657186;
+    margin-bottom: 20px;
+
+}
+
+
+/* ABOUT */
+
+.about-box {
+
+    background: var(--navy);
+    color: white;
+    padding: 45px;
+    border-radius: 15px;
+
+}
+
+
+.about-box h3 {
+
+    color: var(--gold);
+    margin-bottom: 20px;
+
+}
+
+
+.about-highlight {
+
+    background: var(--navy-light);
+    padding: 20px;
+    border-left: 4px solid var(--gold);
+    margin-top: 30px;
+
+}
+
+
+.about-highlight h4 {
+
+    color: var(--gold);
+    font-size: 18px;
+
+}
+
+
+/* SERVICES */
+
+.services-section {
+
+    background: var(--light-bg);
+
+}
+
+
+.section-heading {
+
+    margin-bottom: 45px;
+
+}
+
+
+.section-heading p {
+
+    color: #788395;
+
+}
+
+
+.service-card {
+
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+    border: 1px solid #e8ecf2;
+    transition: 0.3s;
+
+}
+
+
+.service-card:hover {
+
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(16,29,53,0.1);
+
+}
+
+
+.service-icon {
+
+    width: 48px;
+    height: 48px;
+    background: #f5edda;
+    color: #a17a2e;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 22px;
+
+}
+
+
+.service-card h4 {
+
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 19px;
+
+}
+
+
+.service-card p {
+
+    color: #788395;
+    margin-bottom: 0;
+
+}
+
+
+/* CUSTOMER ACCESS */
+
+.customer-access-section {
+
+    background: white;
+
+}
+
+
+.access-box {
+
+    background: var(--navy);
+    padding: 65px 25px;
+    border-radius: 15px;
+    color: white;
+
+}
+
+
+.access-box h2 {
+
+    color: white;
+
+}
+
+
+.access-box p {
+
+    color: #d0d8e5;
+
+}
+
+
+.access-note {
+
+    font-size: 12px;
+    margin-top: 20px;
+
+}
+
+
+/* CONTACT */
+
+.contact-section {
+
+    background: var(--light-bg);
+
+}
+
+
+.contact-section p {
+
+    max-width: 650px;
+    margin: auto;
+    color: #788395;
+
+}
+
+
+/* FOOTER */
+
+.main-footer {
+
+    background: #0a1426;
+    color: white;
+    padding: 55px 0 20px;
+
+}
+
+
+.main-footer h4 {
+
+    color: var(--gold);
+    font-weight: bold;
+
+}
+
+
+.main-footer p {
+
+    color: #bdc7d7;
+    font-size: 14px;
+
+}
+
+
+.main-footer hr {
+
+    border-color: #526078;
+
+}
+
+
+.footer-note {
+
+    text-align: center;
+    font-size: 12px !important;
+
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+
+        padding: 65px 0;
+
+    }
+
+    .hero-section h1 {
+
+        font-size: 38px;
+
+    }
+
+    .hero-card {
+
+        margin-top: 45px;
+
+    }
+
+    .hero-features {
+
+        flex-direction: column;
+        gap: 8px;
+
+    }
+
+    .section-padding {
+
+        padding: 60px 0;
+
+    }
+
+    .about-section h2,
+    .section-heading h2,
+    .access-box h2,
+    .contact-section h2 {
+
+        font-size: 28px;
+
+    }
+
+}
+/* AUTHENTICATION PAGES */
+
+.auth-section {
+
+    background: var(--light-bg);
+    min-height: 75vh;
+    padding: 70px 15px;
+
+}
+
+
+.auth-container {
+
+    background: white;
+    max-width: 480px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+
+}
+
+
+.register-container {
+
+    max-width: 540px;
+
+}
+
+
+.auth-heading {
+
+    text-align: center;
+    margin-bottom: 30px;
+
+}
+
+
+.auth-logo {
+
+    background: var(--navy);
+    color: var(--gold);
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    font-size: 25px;
+    font-weight: bold;
+
+}
+
+
+.auth-heading h2 {
+
+    color: var(--navy);
+    font-weight: bold;
+
+}
+
+
+.auth-heading p {
+
+    color: #788395;
+    font-size: 14px;
+
+}
+
+
+.auth-container .form-control {
+
+    padding: 12px;
+    border: 1px solid #dce2eb;
+
+}
+
+
+.auth-container .form-control:focus {
+
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(214,173,85,0.15);
+
+}
+
+
+.auth-footer {
+
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+
+}
+
+
+.auth-footer a {
+
+    color: #a17a2e;
+    text-decoration: none;
+    font-weight: bold;
+
+}
+
+
+/* CUSTOMER DASHBOARD */
+
+.dashboard-section {
+
+    background: var(--light-bg);
+    min-height: 75vh;
+    padding: 65px 0;
+
+}
+
+
+.dashboard-welcome {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+
+}
+
+
+.dashboard-welcome h2 {
+
+    color: var(--navy);
+    font-weight: bold;
+    margin-top: 12px;
+
+}
+
+
+.dashboard-welcome p {
+
+    color: #788395;
+
+}
+
+
+.dashboard-card {
+
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    height: 100%;
+    border: 1px solid #e8ecf2;
+    transition: 0.3s;
+
+}
+
+
+.dashboard-card:hover {
+
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+
+}
+
+
+.dashboard-card h5 {
+
+    color: var(--navy);
+    font-weight: bold;
+
+}
+
+
+.dashboard-card p {
+
+    color: #788395;
+
+}
+
+
+.dashboard-card span {
+
+    color: #a17a2e;
+    font-size: 13px;
+    font-weight: bold;
+
+}
+
+
+@media (max-width: 576px) {
+
+    .auth-container {
+
+        padding: 25px;
+
+    }
+
+    .dashboard-welcome {
+
+        align-items: flex-start;
+        flex-direction: column;
+
+    }
+
+}
+/* ==========================================
+   MARTOQUINZ BANK - PREMIUM BRANDING
+========================================== */
+
+.mq-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mq-logo {
+    display: flex;
+    align-items: center;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -5px;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.mq-letter {
+    position: relative;
+    z-index: 2;
+}
+
+.mq-q {
+    position: relative;
+    display: inline-block;
+    margin-left: 2px;
+}
+
+.mq-bank-symbol {
+    position: absolute;
+    font-size: 10px;
+    color: white;
+    top: 9px;
+    left: 8px;
+    letter-spacing: 0;
+}
+
+.brand-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.brand-name small {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 3px;
+}
+
+.btn-outline-gold {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 10px 22px;
+    font-weight: bold;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.main-navbar {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+
+/* ==========================================
+   PREMIUM HERO
+========================================== */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%,
+        rgba(214,173,85,0.15), transparent 30%),
+        linear-gradient(120deg, #0b172c, #1b2e4d);
+
+    padding: 110px 0;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(214,173,85,0.12);
+    border-radius: 50%;
+    top: -180px;
+    right: -100px;
+}
+
+.hero-section h1 {
+    font-size: clamp(40px, 5vw, 65px);
+    letter-spacing: -2px;
+}
+
+.hero-section h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.hero-label {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.hero-label i {
+    margin-right: 6px;
+}
+
+.hero-features span i {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+
+/* ==========================================
+   HERO VISUAL
+========================================== */
+
+.hero-visual {
+    position: relative;
+    min-height: 420px;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(214,173,85,0.4);
+
+    background:
+        linear-gradient(145deg,
+        rgba(39,59,88,0.97),
+        rgba(8,19,37,0.98));
+
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgba(214,173,85,0.2);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -100px;
+}
+
+.hero-visual-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-visual-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-visual-logo .mq-logo-image {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+.hero-visual-top small {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #d5dce7;
+}
+
+.hero-visual-top h4 {
+    color: var(--gold);
+    font-weight: bold;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.hero-visual-content {
+    margin-top: 65px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-visual-content > span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-bank-icon {
+    display: block;
+    color: var(--gold);
+    font-size: 75px;
+    margin: 20px 0;
+}
+
+.hero-visual-content h2 {
+    color: white;
+    font-weight: bold;
+    font-size: 28px;
+}
+
+.hero-visual-content h2 span {
+    color: var(--gold);
+}
+
+.hero-visual-content p {
+    color: #c5cfdd;
+}
+
+.hero-visual-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 35px;
+    right: 35px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero-floating-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    position: relative;
+    width: fit-content;
+    margin: -30px 0 0 -25px;
+    z-index: 3;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.hero-floating-card i {
+    font-size: 30px;
+    color: #a17a2e;
+}
+
+.hero-floating-card strong,
+.hero-floating-card small {
+    display: block;
+}
+
+.hero-floating-card strong {
+    color: var(--navy);
+}
+
+.hero-floating-card small {
+    color: #788395;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   TRUST SECTION
+========================================== */
+
+.trust-section {
+    padding: 55px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.trust-item {
+    padding: 15px;
+}
+
+.trust-item > i {
+    font-size: 35px;
+    color: #b28b3f;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.trust-item h3 {
+    font-size: 20px;
+}
+
+.trust-item p {
+    color: #788395;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ABOUT VISUAL
+========================================== */
+
+.about-visual {
+    background:
+        linear-gradient(145deg, #101d35, #263e60);
+    border-radius: 20px;
+    padding: 35px;
+    color: white;
+    position: relative;
+    min-height: 360px;
+    overflow: hidden;
+}
+
+.about-visual::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(214,173,85,0.2);
+    border-radius: 50%;
+    right: -100px;
+    top: -100px;
+}
+
+.about-visual-main {
+    text-align: center;
+    padding: 30px 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.about-visual-main i {
+    font-size: 75px;
+    color: var(--gold);
+}
+
+.about-visual-main h3 {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+.about-visual-main p {
+    color: #cbd4e0;
+}
+
+.about-highlight {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.08);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.about-highlight i {
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.about-highlight h4 {
+    font-size: 16px;
+    color: var(--gold);
+    margin: 0 0 5px;
+}
+
+.about-highlight p {
+    font-size: 12px;
+    color: #d0d8e5;
+    margin: 0;
+}
+
+
+/* ==========================================
+   SERVICE CARDS
+========================================== */
+
+.service-card {
+    position: relative;
+    padding: 32px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.service-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(214,173,85,0.06);
+    right: -35px;
+    bottom: -35px;
+    transition: 0.3s;
+}
+
+.service-card:hover::after {
+    transform: scale(2);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.service-number {
+    position: absolute;
+    top: 35px;
+    right: 30px;
+    color: #dce1e9;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.service-card h4 {
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    min-height: 65px;
+    font-size: 14px;
+}
+
+.service-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a17a2e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.service-card a i {
+    margin-left: 5px;
+    transition: 0.3s;
+}
+
+.service-card a:hover i {
+    margin-left: 12px;
+}
+
+
+/* ==========================================
+   CUSTOMER ACCESS
+========================================== */
+
+.access-box {
+    background:
+        radial-gradient(circle at 90% 10%,
+        rgba(214,173,85,0.18), transparent 30%),
+        linear-gradient(120deg, #101d35, #263e60);
+    border: 1px solid rgba(214,173,85,0.25);
+}
+
+.access-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.access-logo .mq-logo-image {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    display: block;
+}
+
+.access-box h2 {
+    color: white;
+}
+
+
+/* ==========================================
+   CONTACT SECTION
+========================================== */
+
+.contact-icon {
+    margin-top: 30px;
+}
+
+.contact-icon i {
+    font-size: 45px;
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   FOOTER BRANDING
+========================================== */
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-mq-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 10px;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.main-footer h5 {
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #bdc7d7;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin-bottom: 8px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 991px) {
+
+    .main-navbar .navbar-nav {
+        align-items: flex-start !important;
+        padding-top: 20px;
+    }
+
+    .main-navbar .nav-item {
+        margin: 5px 0;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 75px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 42px;
+    }
+
+    .hero-visual {
+        min-height: 390px;
+    }
+
+    .hero-floating-card {
+        margin-left: 0;
+    }
+
+    .about-visual {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero-section h1 {
+        font-size: 36px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        padding: 25px;
+    }
+
+    .hero-visual-content {
+        margin-top: 50px;
+    }
+
+    .hero-visual-footer {
+        left: 25px;
+        right: 25px;
+    }
+
+    .hero-floating-card {
+        width: 100%;
+    }
+
+}
+/* =========================================
+   MARTOQUINZ BANK LOGO
+========================================= */
+
+.mq-logo-image {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.brand-name span {
+    color: #d6ad55;
+}
+
+
+/* =========================================
+   NAVIGATION BUTTON
+========================================= */
+
+.btn-outline-gold {
+    color: #d6ad55;
+    border: 1px solid #d6ad55;
+    background: transparent;
+    padding: 9px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background: #d6ad55;
+    color: #101d35;
+}
+
+
+/* =========================================
+   FOOTER BRANDING
+========================================= */
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo-image {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.footer-brand h4 {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.footer-brand h4 span {
+    color: #d6ad55;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #cbd3df;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #d6ad55;
+    padding-left: 5px;
+}
+
+
+/* =========================================
+   RESPONSIVE LOGO
+========================================= */
+
+@media (max-width: 576px) {
+
+    .mq-logo-image {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .footer-logo-image {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+/* =========================================
+   HOMEPAGE LOGO CONSISTENCY
+========================================= */
+
+.hero-visual-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-visual-logo .mq-logo-image {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.access-logo .mq-logo-image {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    display: block;
+}
+/* ==========================================
+   MARTOQUINZ BANK - OFFICIAL BRANDING
+========================================== */
+
+/* NAVIGATION LOGO */
+
+.mq-logo-image {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.brand-name span {
+    color: var(--gold);
+}
+
+
+/* HERO LOGO */
+
+.hero-visual-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-visual-logo .mq-logo-image {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+
+/* ACCESS SECTION LOGO */
+
+.access-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.access-logo .mq-logo-image {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+}
+
+
+/* FOOTER LOGO */
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo-image {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-brand h4 {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.footer-brand h4 span {
+    color: var(--gold);
+}
+
+
+/* OUTLINE GOLD BUTTON */
+
+.btn-outline-gold {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    background: transparent;
+    padding: 9px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+
+/* RESPONSIVE LOGOS */
+
+@media (max-width: 576px) {
+
+    .mq-logo-image {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .footer-logo-image {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+/* =========================================
+   CUSTOMER DASHBOARD - PREMIUM DESIGN
+========================================= */
+
+.dashboard-section {
+    padding: 55px 0;
+    background: #f5f7fa;
+    min-height: 100vh;
+}
+
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.dashboard-welcome h2 {
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.dashboard-welcome p {
+    color: #718096;
+    margin: 0;
+}
+
+.dashboard-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification-indicator {
+    position: relative;
+    font-size: 23px;
+    color: var(--navy);
+}
+
+.notification-indicator span {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #dc3545;
+    color: white;
+    font-size: 10px;
+    padding: 3px 6px;
+    border-radius: 50%;
+}
+
+
+/* BALANCE CARD */
+
+.dashboard-balance-card {
+    background: linear-gradient(135deg, #101d35, #263d60);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    height: 100%;
+    box-shadow: 0 8px 25px rgba(16, 29, 53, 0.15);
+}
+
+.balance-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.balance-card-header span {
+    color: #d6ad55;
+    font-size: 14px;
+}
+
+.balance-card-header h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.balance-card-header i {
+    font-size: 45px;
+    color: #d6ad55;
+}
+
+.balance-card-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.balance-card-footer small {
+    color: #cbd5e0;
+}
+
+.balance-card-footer h5 {
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+
+/* FINANCIAL STATISTICS */
+
+.dashboard-stat-card {
+    background: white;
+    padding: 27px 22px;
+    border-radius: 13px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    border: 1px solid #edf0f4;
+}
+
+.dashboard-stat-card span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.dashboard-stat-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.dashboard-stat-card small {
+    color: #9aa4b2;
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.deposit-icon {
+    background: #e6f7ef;
+    color: #15965c;
+}
+
+.withdrawal-icon {
+    background: #fff0e9;
+    color: #e07839;
+}
+
+
+/* SECTION HEADINGS */
+
+.dashboard-section-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-section-heading h3 {
+    color: var(--navy);
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.dashboard-section-heading p {
+    color: #718096;
+}
+
+
+/* QUICK ACTIONS */
+
+.dashboard-action-card {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    height: 100%;
+    border: 1px solid #edf0f4;
+    transition: 0.3s ease;
+}
+
+.dashboard-action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+.dashboard-action-card > i {
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.dashboard-action-card h5 {
+    color: var(--navy);
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.dashboard-action-card p {
+    color: #718096;
+    font-size: 14px;
+    min-height: 45px;
+}
+
+.dashboard-action-card span {
+    color: #a17a2f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* CONTENT CARDS */
+
+.dashboard-content-card {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    border: 1px solid #edf0f4;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+
+.dashboard-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-card-heading h3 {
+    color: var(--navy);
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.transaction-count {
+    color: #a17a2f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* TABLES */
+
+.dashboard-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.dashboard-table thead th {
+    background: #f5f7fa;
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px;
+    border: none;
+}
+
+.dashboard-table tbody td {
+    padding: 17px 16px;
+    color: #344054;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.account-balance {
+    font-weight: 800;
+    color: var(--navy) !important;
+}
+
+
+/* STATUS LABELS */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-active {
+    background: #e6f7ef;
+    color: #15965c;
+}
+
+.status-inactive {
+    background: #ffe8e8;
+    color: #c0392b;
+}
+
+.status-pending {
+    background: #fff4dc;
+    color: #b7791f;
+}
+
+
+/* EMPTY STATES */
+
+.dashboard-empty-state {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.dashboard-empty-state i {
+    font-size: 45px;
+    color: var(--gold);
+}
+
+.dashboard-empty-state h5 {
+    color: var(--navy);
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.dashboard-empty-state p {
+    color: #718096;
+}
+
+
+/* ADDITIONAL SERVICES */
+
+.dashboard-service-card {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    height: 100%;
+    border: 1px solid #edf0f4;
+}
+
+.dashboard-service-card i {
+    font-size: 32px;
+    color: var(--gold);
+}
+
+.dashboard-service-card h5 {
+    color: var(--navy);
+    font-weight: 800;
+    margin-top: 18px;
+}
+
+.dashboard-service-card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.dashboard-service-card span {
+    font-size: 12px;
+    color: #a17a2f;
+    font-weight: 700;
+}
+
+
+/* SECURITY NOTICE */
+
+.dashboard-security-notice {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #eaf1fa;
+    padding: 25px;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.dashboard-security-notice > i {
+    font-size: 35px;
+    color: var(--navy);
+}
+
+.dashboard-security-notice h5 {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.dashboard-security-notice p {
+    color: #64748b;
+    margin: 0;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .dashboard-section {
+        padding: 30px 0;
+    }
+
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 23px;
+    }
+
+    .balance-card-header h2 {
+        font-size: 23px;
+    }
+
+    .dashboard-content-card {
+        padding: 18px;
+    }
+
+    .dashboard-card-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
+/* ACCOUNT MANAGEMENT */
+
+.account-application-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.account-application-card h2 {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.account-type-information {
+    background: #f5f7fa;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.account-type-information h5 {
+    color: var(--navy);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.account-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e0e5ec;
+}
+
+.account-option:last-child {
+    border-bottom: none;
+}
+
+.account-option i {
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.account-option strong {
+    color: var(--navy);
+}
+
+.account-option p {
+    color: #718096;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.account-display-card {
+    height: 100%;
+}
+
+.account-display-card h4 {
+    color: var(--navy);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.account-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.account-card-footer small {
+    color: #718096;
+}
+
+.account-details-panel {
+    max-width: 650px;
+    margin: auto;
+}
+
+.account-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 10px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.account-detail-row span {
+    color: #718096;
+}
+
+.account-detail-row strong {
+    color: var(--navy);
+    text-align: right;
+}
+
+@media (max-width: 576px) {
+
+    .account-application-card {
+        padding: 22px;
+    }
+
+    .account-detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .account-detail-row strong {
+        text-align: left;
+    }
+
+    .account-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+/* ADMINISTRATOR DASHBOARD */
+
+.admin-dashboard .card {
+    border-radius: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-dashboard .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.admin-dashboard h2 {
+    color: #102b4e;
+}
+
+.admin-dashboard h3 {
+    color: #102b4e;
+}
+
+.admin-dashboard .table thead th {
+    font-size: 13px;
+    color: #526174;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.admin-dashboard .table td {
+    font-size: 14px;
+}

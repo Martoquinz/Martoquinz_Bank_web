@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}My Support Cases | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <span class="section-label">CUSTOMER SERVICE</span>
+
+            <h2 class="mb-1">My Support Cases</h2>
+
+            <p class="text-muted mb-0">
+                Track your submitted banking issues and service requests.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.create_support_ticket') }}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle me-2"></i>
+            Submit New Case
+
+        </a>
+        <a href="{{ url_for('main.customer_support_ticket_detail',
+                    ticket_id=ticket.id) }}"
+   class="btn btn-sm btn-primary">
+    <i class="bi bi-chat-dots"></i> View Conversation
+</a>
+
+    </div>
+
+
+    <!-- SUPPORT CASES -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            {% if tickets %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>Case Reference</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for ticket in tickets %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>#{{ ticket.id }}</strong>
+                                    </td>
+
+                                    <td>
+                                        {{ ticket.subject }}
+                                    </td>
+
+                                    <td>
+                                        {{ ticket.category|replace("_", " ")|title }}
+                                    </td>
+
+                                    <td>
+                                        {{ ticket.created_at.strftime("%d %b %Y") }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if ticket.status == "OPEN" %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                Open
+                                            </span>
+
+                                        {% elif ticket.status == "IN_PROGRESS" %}
+
+                                            <span class="badge bg-primary">
+                                                In Progress
+                                            </span>
+
+                                        {% elif ticket.status == "AWAITING_CUSTOMER" %}
+
+                                            <span class="badge bg-info text-dark">
+                                                Awaiting Customer
+                                            </span>
+
+                                        {% elif ticket.status == "RESOLVED" %}
+
+                                            <span class="badge bg-success">
+                                                Resolved
+                                            </span>
+
+                                        {% elif ticket.status == "CLOSED" %}
+
+                                            <span class="badge bg-secondary">
+                                                Closed
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-dark">
+                                                {{ ticket.status|title }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="text-center py-5">
+
+                    <i class="bi bi-headset text-muted"
+                       style="font-size: 65px;"></i>
+
+                    <h4 class="mt-3">No Support Cases Yet</h4>
+
+                    <p class="text-muted">
+                        You have not submitted any support requests.
+                    </p>
+
+                    <a href="{{ url_for('main.create_support_ticket') }}"
+                       class="btn btn-primary mt-2">
+
+                        Submit Your First Case
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMATION -->
+    <div class="alert alert-info mt-4">
+
+        <i class="bi bi-info-circle me-2"></i>
+
+        Your submitted cases are reviewed by the bank's
+        simulated customer service team. Check this page
+        regularly for status updates.
+
+    </div>
+
+</div>
+
+{% endblock %}

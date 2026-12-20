@@ -1,0 +1,38 @@
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+tidb_config.env
+
+# Database files and backups
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Certificates and private keys
+certificates/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Python testing and cache
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,440 @@
+{% extends "base.html" %}
+
+{% block title %}Mobile Wallet | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+        <div>
+            <span class="section-label">MOBILE BANKING</span>
+            <h2 class="mb-1">My Mobile Wallet</h2>
+            <p class="text-muted mb-0">
+                Manage your simulated mobile money services.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- WALLET SUMMARY -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <small class="text-muted fw-semibold">
+                        AVAILABLE WALLET BALANCE
+                    </small>
+
+                    <h1 class="text-success mt-2 fw-bold">
+                        KES {{ "{:,.2f}".format(wallet.balance) }}
+                    </h1>
+
+                    <p class="mb-2">
+                        Wallet Number:
+                        <strong>{{ wallet.phone_number }}</strong>
+                    </p>
+
+                    <p class="mb-0">
+                        Status:
+
+                        {% if wallet.status.upper() == "ACTIVE" %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                {{ wallet.status|title }}
+                            </span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end text-center mt-3 mt-md-0">
+
+                    <i class="bi bi-phone"
+                       style="font-size: 85px; color: #198754;"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WALLET SERVICES -->
+    <div class="mb-4">
+
+        <h4 class="mb-1">Wallet Services</h4>
+
+        <p class="text-muted">
+            Transfer funds between your bank account and mobile wallet.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- BANK TO WALLET -->
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <i class="bi bi-arrow-down-circle text-success"
+                       style="font-size: 38px;"></i>
+
+                    <h4 class="mt-3">Transfer from Bank</h4>
+
+                    <p class="text-muted">
+                        Move funds from your bank account into
+                        your mobile wallet.
+                    </p>
+
+                    {% if wallet.status.upper() == "ACTIVE" %}
+
+                        {% if accounts %}
+
+                            <form method="POST"
+                                  action="{{ url_for('main.wallet_transfer_from_bank') }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Select Bank Account
+                                    </label>
+
+                                    <select name="account_id"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">
+                                            Choose an account
+                                        </option>
+
+                                        {% for account in accounts %}
+
+                                            <option value="{{ account.id }}">
+                                                {{ account.account_number }}
+                                                - {{ account.account_type|title }}
+                                                (KES {{ "{:,.2f}".format(account.balance) }})
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Transfer Amount (KES)
+                                    </label>
+
+                                    <input type="number"
+                                           name="amount"
+                                           class="form-control"
+                                           min="0.01"
+                                           step="0.01"
+                                           placeholder="Enter amount"
+                                           required>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-success w-100">
+
+                                    <i class="bi bi-arrow-down-circle me-2"></i>
+                                    Transfer to Wallet
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <div class="alert alert-warning">
+                                You need an active bank account to
+                                transfer funds into your wallet.
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <div class="alert alert-danger">
+                            Your mobile wallet is currently inactive.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WALLET TO BANK -->
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <i class="bi bi-arrow-up-circle text-primary"
+                       style="font-size: 38px;"></i>
+
+                    <h4 class="mt-3">Transfer to Bank</h4>
+
+                    <p class="text-muted">
+                        Move money from your mobile wallet into
+                        your bank account.
+                    </p>
+
+                    {% if wallet.status.upper() == "ACTIVE" %}
+
+                        {% if accounts %}
+
+                            <form method="POST"
+                                  action="{{ url_for('main.wallet_transfer_to_bank') }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Select Destination Bank Account
+                                    </label>
+
+                                    <select name="account_id"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">
+                                            Choose destination account
+                                        </option>
+
+                                        {% for account in accounts %}
+
+                                            <option value="{{ account.id }}">
+                                                {{ account.account_number }}
+                                                - {{ account.account_type|title }}
+                                                (KES {{ "{:,.2f}".format(account.balance) }})
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Transfer Amount (KES)
+                                    </label>
+
+                                    <input type="number"
+                                           name="amount"
+                                           class="form-control"
+                                           min="0.01"
+                                           step="0.01"
+                                           placeholder="Enter amount"
+                                           required>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-primary w-100">
+
+                                    <i class="bi bi-arrow-up-circle me-2"></i>
+                                    Transfer to Bank
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <div class="alert alert-warning">
+                                You need an active bank account to receive
+                                mobile wallet transfers.
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <div class="alert alert-danger">
+                            Your mobile wallet is currently inactive.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WALLET TO WALLET -->
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <i class="bi bi-send text-warning"
+                       style="font-size: 38px;"></i>
+
+                    <h4 class="mt-3">Send Money</h4>
+
+                    <p class="text-muted">
+                        Send simulated money to another Martoquinz Bank
+                        customer's mobile wallet.
+                    </p>
+
+                    {% if wallet.status.upper() == "ACTIVE" %}
+
+                        <form method="POST"
+                              action="{{ url_for('main.wallet_send_money') }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Recipient Wallet Number
+                                </label>
+
+                                <input type="text"
+                                       name="recipient_number"
+                                       class="form-control"
+                                       placeholder="Enter recipient wallet number"
+                                       required>
+
+                                <small class="text-muted">
+                                    Use the recipient's assigned fictional
+                                    wallet number.
+                                </small>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Amount (KES)
+                                </label>
+
+                                <input type="number"
+                                       name="amount"
+                                       class="form-control"
+                                       min="0.01"
+                                       step="0.01"
+                                       placeholder="Enter amount"
+                                       required>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-warning w-100">
+
+                                <i class="bi bi-send me-2"></i>
+                                Send Money
+
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <div class="alert alert-danger">
+                            Your mobile wallet is currently inactive.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WALLET TRANSACTION HISTORY -->
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <i class="bi bi-clock-history text-info"
+                       style="font-size: 38px;"></i>
+
+                    <h4 class="mt-3">Wallet Transactions</h4>
+
+                    <p class="text-muted">
+                        Review your incoming and outgoing wallet
+                        transactions, payment references and statuses.
+                    </p>
+
+                    <a href="{{ url_for('main.wallet_transactions') }}"
+                       class="btn btn-info text-white w-100">
+
+                        <i class="bi bi-receipt me-2"></i>
+                        View Transaction History
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SIMULATION NOTICE -->
+    <div class="alert alert-info mt-4">
+
+        <i class="bi bi-info-circle me-2"></i>
+
+        <strong>Simulation Notice:</strong>
+
+        This is an educational banking simulation. All wallet
+        balances, numbers and transactions are fictional. The
+        system is not connected to Safaricom, M-Pesa or any
+        real-money payment service.
+
+    </div>
+
+</div>
+
+{% endblock %}

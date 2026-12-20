@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Support Case #{{ ticket.id }} | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">Support Case #{{ ticket.id }}</h3>
+            <p class="text-muted mb-0">{{ ticket.subject }}</p>
+        </div>
+
+        <a href="{{ url_for('main.my_support_tickets') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to My Cases
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <small class="text-muted">Category</small>
+                    <h6>{{ ticket.category.replace('_', ' ').title() }}</h6>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <small class="text-muted">Status</small>
+                    <h6>
+                        <span class="badge bg-primary">
+                            {{ ticket.status.replace('_', ' ').title() }}
+                        </span>
+                    </h6>
+                </div>
+
+                <div class="col-12">
+                    <small class="text-muted">Original Complaint</small>
+                    <p>{{ ticket.message }}</p>
+                </div>
+
+                {% if ticket.transaction_reference %}
+                <div class="col-12">
+                    <small class="text-muted">Transaction Reference</small>
+                    <p>{{ ticket.transaction_reference }}</p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CONVERSATION -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-chat-dots"></i> Case Conversation
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if messages %}
+
+                {% for msg in messages %}
+
+                    <div class="d-flex mb-3
+                        {% if msg.sender_role == 'CUSTOMER' %}
+                            justify-content-end
+                        {% else %}
+                            justify-content-start
+                        {% endif %}">
+
+                        <div class="p-3 rounded shadow-sm"
+                             style="max-width: 75%;
+                             background:
+                             {% if msg.sender_role == 'CUSTOMER' %}
+                                 #e3f2fd;
+                             {% else %}
+                                 #f1f3f5;
+                             {% endif %}">
+
+                            <div class="d-flex justify-content-between gap-3 mb-2">
+                                <strong>
+                                    {% if msg.sender_role == 'ADMIN' %}
+                                        Martoquinz Bank Support
+                                    {% else %}
+                                        You
+                                    {% endif %}
+                                </strong>
+
+                                <small class="text-muted">
+                                    {{ msg.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                </small>
+                            </div>
+
+                            <p class="mb-0" style="white-space: pre-wrap;">
+                                {{ msg.message }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="text-center py-4">
+                    <i class="bi bi-chat-square-text fs-1 text-muted"></i>
+                    <p class="text-muted mt-2">
+                        No conversation messages yet.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- SEND MESSAGE -->
+    {% if ticket.status != 'CLOSED' %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">Send a Message</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label class="form-label">Your Message</label>
+
+                    <textarea name="message"
+                              class="form-control"
+                              rows="4"
+                              maxlength="5000"
+                              placeholder="Explain your issue or respond to the support team..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i> Send Message
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-secondary">
+        <i class="bi bi-lock"></i>
+        This support case is closed. You cannot send additional messages.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

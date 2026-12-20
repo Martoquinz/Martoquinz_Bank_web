@@ -1,0 +1,632 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================
+     HERO SECTION
+=========================================== -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-5">
+
+            <!-- HERO TEXT -->
+            <div class="col-lg-7">
+
+                <span class="hero-label">
+                    <i class="bi bi-stars"></i>
+                    THE FUTURE OF DIGITAL BANKING
+                </span>
+
+                <h1>
+                    Banking Beyond
+                    <span>Expectations.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover a modern banking experience designed
+                    around convenience, innovation and financial
+                    accessibility.
+
+                    Explore a complete digital banking environment
+                    where everyday financial services come together.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="{{ url_for('main.login') }}"
+                       class="btn btn-gold btn-lg">
+
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Access Online Banking
+
+                    </a>
+
+                    <a href="#services"
+                       class="btn btn-outline-light btn-lg">
+
+                        Explore Our Services
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="hero-features">
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Digital Convenience
+                    </span>
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Customer Focused
+                    </span>
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Modern Technology
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO BANKING VISUAL -->
+            <div class="col-lg-5">
+
+                <div class="hero-visual">
+
+                    <!-- BRAND IDENTITY -->
+                    <div class="hero-visual-top">
+
+                        <div class="hero-visual-logo">
+
+                            <img
+                                src="{{ url_for('static', filename='images/BANK_LOGO.jpg') }}"
+                                alt="Martoquinz Bank Logo"
+                                class="mq-logo-image"
+                            >
+
+                            <div>
+                                <small>MARTOQUINZ</small>
+                                <h4>BANK</h4>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MAIN VISUAL CONTENT -->
+                    <div class="hero-visual-content">
+
+                        <span>THE NEW BANKING EXPERIENCE</span>
+
+                        <i class="bi bi-bank2 hero-bank-icon"></i>
+
+                        <h2>
+                            Innovation.
+                            <span>Trust.</span>
+                            Excellence.
+                        </h2>
+
+                        <p>
+                            A smarter approach to modern financial services.
+                        </p>
+
+                    </div>
+
+
+                    <!-- VISUAL FOOTER -->
+                    <div class="hero-visual-footer">
+
+                        <span>MARTOQUINZ BANK</span>
+
+                        <span>EST. 2026</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FLOATING FEATURE CARD -->
+                <div class="hero-floating-card">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+                        <strong>Digital Banking</strong>
+                        <small>Convenience through technology</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     BRAND PROMISE
+=========================================== -->
+
+<section class="trust-section">
+
+    <div class="container">
+
+        <div class="row text-center g-4">
+
+            <div class="col-md-4">
+
+                <div class="trust-item">
+
+                    <i class="bi bi-lightning-charge"></i>
+
+                    <h3>Convenience</h3>
+
+                    <p>
+                        Banking experiences designed around
+                        accessibility and simplicity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="trust-item">
+
+                    <i class="bi bi-shield-lock"></i>
+
+                    <h3>Innovation</h3>
+
+                    <p>
+                        Modern digital tools and technology
+                        for a connected banking experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="trust-item">
+
+                    <i class="bi bi-people"></i>
+
+                    <h3>Customer Focus</h3>
+
+                    <p>
+                        Services designed around customer
+                        experience and accessibility.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     ABOUT MARTOQUINZ BANK
+=========================================== -->
+
+<section class="about-section section-padding" id="about">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-5">
+
+            <!-- ABOUT TEXT -->
+            <div class="col-lg-6">
+
+                <span class="section-label">
+                    ABOUT MARTOQUINZ BANK
+                </span>
+
+                <h2>
+                    Redefining the Digital Banking Experience
+                </h2>
+
+                <p>
+                    Martoquinz Bank is an educational banking
+                    simulation platform demonstrating how modern
+                    financial services can operate through an
+                    interactive digital environment.
+                </p>
+
+                <p>
+                    The platform brings together account management,
+                    digital transactions, savings, lending and
+                    customer support in one convenient environment.
+                </p>
+
+                <a href="#services" class="btn btn-dark-blue">
+
+                    Discover Our Services
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- ABOUT VISUAL -->
+            <div class="col-lg-6">
+
+                <div class="about-visual">
+
+                    <div class="about-visual-main">
+
+                        <i class="bi bi-bank"></i>
+
+                        <h3>
+                            A New Perspective
+                            on Banking
+                        </h3>
+
+                        <p>
+                            Technology meeting financial accessibility.
+                        </p>
+
+                    </div>
+
+                    <div class="about-highlight">
+
+                        <i class="bi bi-globe2"></i>
+
+                        <div>
+
+                            <h4>Digital Banking Experience</h4>
+
+                            <p>
+                                One platform. Multiple financial services.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     BANKING SERVICES
+=========================================== -->
+
+<section class="services-section section-padding" id="services">
+
+    <div class="container">
+
+        <!-- SECTION HEADING -->
+        <div class="text-center section-heading">
+
+            <span class="section-label">
+                OUR FINANCIAL SERVICES
+            </span>
+
+            <h2>
+                Banking Solutions for Every Need
+            </h2>
+
+            <p>
+                Explore the financial products and services
+                available through the Martoquinz banking simulation.
+            </p>
+
+        </div>
+
+
+        <!-- SERVICE CARDS -->
+        <div class="row g-4">
+
+            <!-- SERVICE 01 -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+
+                    <span class="service-number">01</span>
+
+                    <h4>Personal Accounts</h4>
+
+                    <p>
+                        Explore savings, current and normal
+                        account services.
+                    </p>
+
+                    <a href="{{ url_for('main.register') }}">
+                        Explore Accounts
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 02 -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-arrow-left-right"></i>
+                    </div>
+
+                    <span class="service-number">02</span>
+
+                    <h4>Money Transfers</h4>
+
+                    <p>
+                        Simulate money transfers, deposits
+                        and withdrawals between accounts.
+                    </p>
+
+                    <a href="{{ url_for('main.login') }}">
+                        Explore Transfers
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 03 -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+
+                    <span class="service-number">03</span>
+
+                    <h4>Loans and Credit</h4>
+
+                    <p>
+                        Explore simulated loan applications,
+                        repayments and credit facilities.
+                    </p>
+
+                    <a href="{{ url_for('main.login') }}">
+                        Explore Loans
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 04 -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-credit-card"></i>
+                    </div>
+
+                    <span class="service-number">04</span>
+
+                    <h4>Bank Cards</h4>
+
+                    <p>
+                        Explore debit and credit card
+                        management features.
+                    </p>
+
+                    <a href="{{ url_for('main.login') }}">
+                        Explore Cards
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 05 -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-piggy-bank"></i>
+                    </div>
+
+                    <span class="service-number">05</span>
+
+                    <h4>Savings and Investments</h4>
+
+                    <p>
+                        Explore savings goals and simulated
+                        fixed deposit account features.
+                    </p>
+
+                    <a href="{{ url_for('main.login') }}">
+                        Explore Savings
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 06 -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+
+                    <span class="service-number">06</span>
+
+                    <h4>Customer Support</h4>
+
+                    <p>
+                        Submit inquiries and explore
+                        interactive customer support services.
+                    </p>
+
+                    <a href="{{ url_for('main.login') }}">
+                        Get Support
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     DIGITAL BANKING ACCESS
+=========================================== -->
+
+<section class="customer-access-section section-padding"
+         id="customer-access">
+
+    <div class="container">
+
+        <div class="access-box text-center">
+
+            <!-- OFFICIAL BANK LOGO -->
+            <div class="access-logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/BANK_LOGO.jpg') }}"
+                    alt="Martoquinz Bank Logo"
+                    class="mq-logo-image"
+                >
+
+            </div>
+
+
+            <span class="section-label">
+                EXPERIENCE DIGITAL BANKING
+            </span>
+
+            <h2>
+                Your Banking Journey Starts Here
+            </h2>
+
+            <p>
+                Enter the Martoquinz digital banking environment
+                and explore a modern financial services platform.
+            </p>
+
+
+            <!-- ACCESS BUTTONS -->
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+                <a href="{{ url_for('main.login') }}"
+                   class="btn btn-gold btn-lg">
+
+                    Customer Login
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+                <a href="{{ url_for('main.register') }}"
+                   class="btn btn-outline-light btn-lg">
+
+                    Open an Account
+
+                </a>
+
+            </div>
+
+
+            <p class="access-note">
+                Educational banking simulation platform.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     CONTACT AND CUSTOMER EXPERIENCE
+=========================================== -->
+
+<section class="contact-section section-padding" id="contact">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="section-label">
+                WE VALUE YOUR FEEDBACK
+            </span>
+
+            <h2>
+                Your Experience Matters
+            </h2>
+
+            <p>
+                Have questions about the Martoquinz banking
+                simulation? Our customer support section provides
+                an interactive way to submit inquiries and
+                communicate with the support team.
+            </p>
+
+            <div class="contact-icon">
+                <i class="bi bi-chat-square-text"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

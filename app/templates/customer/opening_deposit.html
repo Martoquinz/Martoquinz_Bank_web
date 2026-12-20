@@ -1,0 +1,163 @@
+
+{% extends "base.html" %}
+
+{% block title %}Opening Deposit | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-content-card account-application-card">
+
+            <div class="text-center mb-4">
+
+                <img
+                    src="{{ url_for('static', filename='images/BANK_LOGO.jpg') }}"
+                    alt="Martoquinz Bank Logo"
+                    class="mq-logo-image mb-3"
+                >
+
+                <span class="section-label">ACCOUNT SERVICES</span>
+
+                <h2>Complete Your Opening Deposit</h2>
+
+                <p>
+                    Your account application has been received.
+                    Complete the mandatory opening deposit to proceed.
+                </p>
+
+            </div>
+
+            <div class="card border-primary mb-4">
+
+                <div class="card-body">
+
+                    <h5>Account Information</h5>
+
+                    <p>
+                        <strong>Account Number:</strong>
+                        {{ account.account_number }}
+                    </p>
+
+                    <p>
+                        <strong>Account Type:</strong>
+                        {{ account.account_type.title() }}
+                    </p>
+
+                    <p>
+                        <strong>Account Status:</strong>
+
+                        <span class="badge bg-warning text-dark">
+                            {{ account.status }}
+                        </span>
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Minimum Opening Deposit:</strong>
+                        KES {{ "%.2f"|format(account.minimum_opening_deposit) }}
+                    </p>
+
+                    <p>
+                        <strong>Amount Deposited:</strong>
+                        KES {{ "%.2f"|format(account.balance) }}
+                    </p>
+
+                    <h5 class="text-primary">
+                        Remaining Amount:
+
+                        KES {{ "%.2f"|format(
+                            account.minimum_opening_deposit - account.balance
+                        ) }}
+                    </h5>
+
+                </div>
+
+            </div>
+
+            {% if account.status == "PENDING" and not account.opening_deposit_received %}
+
+                <form method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Deposit Amount (KES)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="amount"
+                            class="form-control form-control-lg"
+                            min="0.01"
+                            step="0.01"
+                            required
+                            placeholder="Enter deposit amount"
+                        >
+
+                    </div>
+
+                    <div class="alert alert-info">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        This is a simulated banking transaction.
+                        No real money will be transferred.
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        <i class="bi bi-wallet2"></i>
+                        Submit Opening Deposit
+
+                    </button>
+
+                </form>
+
+            {% elif account.status == "AWAITING_APPROVAL" %}
+
+                <div class="alert alert-success">
+
+                    Your minimum opening deposit has been received.
+
+                    Your application is awaiting administrator approval.
+
+                </div>
+
+            {% elif account.status == "ACTIVE" %}
+
+                <div class="alert alert-success">
+
+                    Your account has been activated successfully.
+
+                </div>
+
+            {% endif %}
+
+            <div class="text-center mt-4">
+
+                <a href="{{ url_for('main.accounts') }}"
+                   class="btn btn-outline-secondary">
+
+                    Return to My Accounts
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

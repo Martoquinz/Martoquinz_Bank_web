@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}My Transactions | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <span class="section-label">BANKING SERVICES</span>
+            <h2>Transaction History</h2>
+
+            <p class="text-muted">
+                View and monitor your banking transactions.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- FILTER SECTION -->
+    <div class="dashboard-content-card mb-4">
+
+        <form method="GET"
+              action="{{ url_for('main.customer_transactions') }}">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+                        Transaction Type
+                    </label>
+
+                    <select name="type" class="form-select">
+
+                        <option value="">All Transactions</option>
+
+                        <option value="DEPOSIT"
+                            {% if selected_type == "DEPOSIT" %}selected{% endif %}>
+                            Deposits
+                        </option>
+
+                        <option value="WITHDRAWAL"
+                            {% if selected_type == "WITHDRAWAL" %}selected{% endif %}>
+                            Withdrawals
+                        </option>
+
+                        <option value="TRANSFER"
+                            {% if selected_type == "TRANSFER" %}selected{% endif %}>
+                            Transfers
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+                        Transaction Status
+                    </label>
+
+                    <select name="status" class="form-select">
+
+                        <option value="">All Statuses</option>
+
+                        <option value="COMPLETED"
+                            {% if selected_status == "COMPLETED" %}selected{% endif %}>
+                            Completed
+                        </option>
+
+                        <option value="PENDING"
+                            {% if selected_status == "PENDING" %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="FAILED"
+                            {% if selected_status == "FAILED" %}selected{% endif %}>
+                            Failed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-funnel"></i>
+                        Apply Filters
+                    </button>
+
+                    <a href="{{ url_for('main.customer_transactions') }}"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- TRANSACTION TABLE -->
+    <div class="dashboard-content-card">
+
+        <div class="dashboard-card-heading">
+
+            <h4>My Transactions</h4>
+
+            <span class="badge bg-primary">
+                {{ transactions|length }} Records
+            </span>
+
+        </div>
+
+
+        {% if transactions %}
+
+        <div class="table-responsive">
+
+            <table class="table dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Transaction Type</th>
+                        <th>Account</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ transaction.reference }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ transaction.transaction_type|replace("_", " ")|title }}
+                        </td>
+
+                        <td>
+
+                            {% if transaction.recipient_account_id in accounts|map(attribute='id')|list %}
+
+                                {{ transaction.recipient.account_number }}
+
+                            {% elif transaction.sender_account_id in accounts|map(attribute='id')|list %}
+
+                                {{ transaction.sender.account_number }}
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            KES {{ "{:,.2f}".format(transaction.amount) }}
+                        </td>
+
+                        <td>
+
+                            {% if transaction.status == "COMPLETED" %}
+
+                                <span class="badge bg-success">
+                                    Completed
+                                </span>
+
+                            {% elif transaction.status == "PENDING" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    {{ transaction.status|title }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ transaction.created_at.strftime("%d %b %Y, %I:%M %p") }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="dashboard-empty-state">
+
+            <i class="bi bi-arrow-left-right"></i>
+
+            <h5>No Transactions Found</h5>
+
+            <p>
+                Your transaction history will appear here
+                once transactions have been recorded.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

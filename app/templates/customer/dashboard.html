@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container-fluid px-lg-5">
+
+        <!-- DASHBOARD HEADER -->
+        <div class="dashboard-welcome">
+            <div>
+                <span class="section-label">CUSTOMER PORTAL</span>
+                <h2>Welcome, {{ profile.full_name if profile else current_user.username }}</h2>
+                <p>Welcome to your Martoquinz Bank digital banking dashboard.</p>
+            </div>
+
+            <div class="dashboard-header-actions">
+                <div class="notification-indicator">
+                    <i class="bi bi-bell"></i>
+                    {% if unread_notifications > 0 %}
+                        <span>{{ unread_notifications }}</span>
+                    {% endif %}
+                </div>
+
+                <a href="{{ url_for('main.logout') }}" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- ACCOUNT OPENING NOTICE -->
+        {% if not accounts %}
+            <div class="alert alert-info d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <h5 class="mb-1">
+                        <i class="bi bi-bank me-2"></i>
+                        Welcome to Martoquinz Bank!
+                    </h5>
+                    <p class="mb-0">
+                        You have successfully registered your customer profile.
+                        To access banking services, begin by applying for your first bank account.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('main.apply_account') }}" class="btn btn-primary flex-shrink-0">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Open Your First Account
+                </a>
+            </div>
+
+        {% elif active_accounts|length == 0 %}
+            <div class="alert alert-warning mb-4">
+                <h5>
+                    <i class="bi bi-hourglass-split me-2"></i>
+                    Account Application Awaiting Activation
+                </h5>
+                <p class="mb-0">
+                    Your account application has been submitted. Please wait
+                    for administrator approval before using banking services.
+                    You can monitor your application under My Accounts.
+                </p>
+            </div>
+
+        {% else %}
+            <div class="d-flex justify-content-end mb-4">
+                <a href="{{ url_for('main.apply_account') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Apply for Another Account
+                </a>
+            </div>
+        {% endif %}
+
+        <!-- ACCOUNT SUMMARY -->
+        <div class="row g-4 mb-5">
+
+            <div class="col-lg-5">
+                <div class="dashboard-balance-card">
+                    <div class="balance-card-header">
+                        <div>
+                            <span>Total Available Balance</span>
+                            <h2>KES {{ "{:,.2f}".format(total_balance) }}</h2>
+                        </div>
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+
+                    <div class="balance-card-footer">
+                        <div>
+                            <small>Active Accounts</small>
+                            <h5>{{ active_accounts|length }}</h5>
+                        </div>
+                        <div>
+                            <small>Account Holder</small>
+                            <h5>{{ profile.full_name if profile else current_user.username }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon deposit-icon">
+                        <i class="bi bi-arrow-down-left-circle"></i>
+                    </div>
+                    <div>
+                        <span>Total Deposits</span>
+                        <h3>KES {{ "{:,.2f}".format(deposit_total) }}</h3>
+                        <small>Completed deposits</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon withdrawal-icon">
+                        <i class="bi bi-arrow-up-right-circle"></i>
+                    </div>
+                    <div>
+                        <span>Total Withdrawals</span>
+                        <h3>KES {{ "{:,.2f}".format(withdrawal_total) }}</h3>
+                        <small>Completed withdrawals</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- QUICK BANKING ACTIONS -->
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-label">BANKING SERVICES</span>
+                <h3>Quick Banking Actions</h3>
+                <p>Access your banking services conveniently.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+
+            <!-- MY ACCOUNTS -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{{ url_for('main.accounts') }}" class="text-decoration-none">
+                    <div class="dashboard-action-card h-100">
+                        <i class="bi bi-bank"></i>
+                        <h5>My Accounts</h5>
+                        <p>View your bank accounts, balances and account application statuses.</p>
+                        <span>{{ accounts|length }} Registered Accounts</span>
+                        <div class="mt-3 text-primary fw-semibold">
+                            Manage Accounts <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- TRANSACTIONS -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{{ url_for('main.customer_transactions') }}" class="text-decoration-none">
+                    <div class="dashboard-action-card h-100">
+                        <i class="bi bi-arrow-left-right"></i>
+                        <h5>Transactions</h5>
+                        <p>Monitor your banking transactions, deposits, withdrawals and payments.</p>
+                        <span>{{ transaction_count }} Completed Transactions</span>
+                        <div class="mt-3 text-primary fw-semibold">
+                            View Transactions <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- LOANS -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{{ url_for('main.customer_loans') }}" class="text-decoration-none">
+                    <div class="dashboard-action-card h-100">
+                        <i class="bi bi-cash-stack"></i>
+                        <h5>Loans</h5>
+                        <p>Apply for simulated loans and monitor your loan applications and repayments.</p>
+                        <span>{{ loans|length }} Loan Records</span>
+                        <div class="mt-3 text-primary fw-semibold">
+                            Manage Loans <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- BANK CARDS -->
+            <div class="col-lg-3 col-md-6">
+                <a href="{{ url_for('main.dashboard') }}" class="text-decoration-none">
+                    <div class="dashboard-action-card h-100">
+                        <i class="bi bi-credit-card"></i>
+                        <h5>Bank Cards</h5>
+                        <p>Apply for simulated bank cards and monitor your card applications and status.</p>
+                        <span>{{ cards|length }} Registered Cards</span>
+                        <div class="mt-3 text-primary fw-semibold">
+                            Manage Cards <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- MOBILE WALLET SECTION -->
+        <div class="dashboard-content-card mb-5">
+
+            <div class="dashboard-card-heading">
+                <div>
+                    <span class="section-label">MOBILE BANKING</span>
+                    <h3>My Mobile Wallet</h3>
+                    <p class="mb-0">Manage your simulated mobile money services.</p>
+                </div>
+
+                <span class="badge bg-success">
+                    <i class="bi bi-phone me-1"></i>
+                    Mobile Banking
+                </span>
+            </div>
+
+            {% if mobile_wallet %}
+
+                <div class="row g-4 align-items-center">
+
+                    <div class="col-lg-4">
+                        <div class="p-3 rounded border h-100">
+                            <small class="text-muted">SIMULATED WALLET NUMBER</small>
+                            <h4 class="mt-2 mb-0">{{ mobile_wallet.phone_number }}</h4>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="p-3 rounded border h-100">
+                            <small class="text-muted">AVAILABLE WALLET BALANCE</small>
+                            <h3 class="mt-2 mb-0 text-success">
+                                KES {{ "{:,.2f}".format(mobile_wallet.balance) }}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="p-3 rounded border h-100">
+                            <small class="text-muted">WALLET STATUS</small>
+                            <h4 class="mt-2 mb-0">
+                                {% if mobile_wallet.status.upper() == "ACTIVE" %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-danger">
+                                        {{ mobile_wallet.status|title }}
+                                    </span>
+                                {% endif %}
+                            </h4>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('main.mobile_wallet') }}" class="btn btn-success">
+                        <i class="bi bi-phone me-2"></i>
+                        Open Mobile Wallet
+                    </a>
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-warning mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    No mobile wallet has been assigned to your customer profile.
+                    Please contact the system administrator.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- ACCOUNT MANAGEMENT -->
+        <div class="dashboard-content-card mb-5">
+
+            <div class="dashboard-card-heading">
+                <div>
+                    <span class="section-label">ACCOUNT MANAGEMENT</span>
+                    <h3>My Bank Accounts</h3>
+                </div>
+
+                <a href="{{ url_for('main.accounts') }}" class="btn btn-outline-primary btn-sm">
+                    View All Accounts
+                </a>
+            </div>
+
+            {% if accounts %}
+
+                <div class="table-responsive">
+                    <table class="table dashboard-table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Account Number</th>
+                                <th>Account Type</th>
+                                <th>Available Balance</th>
+                                <th>Status</th>
+                                <th>Banking Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for account in accounts %}
+                                <tr>
+                                    <td><strong>{{ account.account_number }}</strong></td>
+                                    <td>{{ account.account_type|title }}</td>
+                                    <td class="account-balance">
+                                        KES {{ "{:,.2f}".format(account.balance) }}
+                                    </td>
+
+                                    <td>
+                                        {% if account.status.upper() == "ACTIVE" %}
+                                            <span class="status-badge status-active">Active</span>
+                                        {% elif account.status.upper() == "PENDING" %}
+                                            <span class="status-badge status-pending">Pending Approval</span>
+                                        {% else %}
+                                            <span class="status-badge status-inactive">
+                                                {{ account.status|title }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if account.status.upper() == "ACTIVE" %}
+                                            <div class="d-flex flex-column gap-2">
+
+                                                <form method="POST"
+                                                      action="{{ url_for('main.customer_deposit', account_id=account.id) }}"
+                                                      class="d-flex gap-2">
+
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                                    <input type="number"
+                                                           name="amount"
+                                                           class="form-control form-control-sm"
+                                                           placeholder="Amount (KES)"
+                                                           min="0.01"
+                                                           step="0.01"
+                                                           required
+                                                           aria-label="Deposit amount">
+
+                                                    <button type="submit" class="btn btn-success btn-sm">
+                                                        <i class="bi bi-plus-circle me-1"></i> Deposit
+                                                    </button>
+                                                </form>
+
+                                                <form method="POST"
+                                                      action="{{ url_for('main.customer_withdraw', account_id=account.id) }}"
+                                                      class="d-flex gap-2">
+
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                                    <input type="number"
+                                                           name="amount"
+                                                           class="form-control form-control-sm"
+                                                           placeholder="Amount (KES)"
+                                                           min="0.01"
+                                                           step="0.01"
+                                                           required
+                                                           aria-label="Withdrawal amount">
+
+                                                    <button type="submit" class="btn btn-danger btn-sm">
+                                                        <i class="bi bi-dash-circle me-1"></i> Withdraw
+                                                    </button>
+                                                </form>
+
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted small">
+                                                Transactions unavailable until activation.
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="dashboard-empty-state">
+                    <i class="bi bi-wallet2"></i>
+                    <h5>No Bank Accounts Yet</h5>
+                    <p>Your customer profile is ready. Apply for your first account to begin your banking experience.</p>
+                    <a href="{{ url_for('main.apply_account') }}" class="btn btn-primary mt-2">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Apply for a Bank Account
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- RECENT TRANSACTIONS -->
+        <div class="dashboard-content-card mb-5">
+
+            <div class="dashboard-card-heading">
+                <div>
+                    <span class="section-label">ACCOUNT ACTIVITY</span>
+                    <h3>Recent Transactions</h3>
+                </div>
+
+                <a href="{{ url_for('main.customer_transactions') }}" class="btn btn-outline-primary btn-sm">
+                    View All Transactions
+                </a>
+            </div>
+
+            {% if recent_transactions %}
+
+                <div class="table-responsive">
+                    <table class="table dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Transaction Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for transaction in recent_transactions %}
+                                <tr>
+                                    <td><strong>{{ transaction.reference }}</strong></td>
+
+                                    <td>
+                                        {{ transaction.transaction_type|replace("_", " ")|title }}
+                                    </td>
+
+                                    <td class="account-balance">
+                                        KES {{ "{:,.2f}".format(transaction.amount) }}
+                                    </td>
+
+                                    <td>
+                                        {% if transaction.status == "COMPLETED" %}
+                                            <span class="badge bg-success">Completed</span>
+                                        {% elif transaction.status == "PENDING" %}
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">
+                                                {{ transaction.status|title }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ transaction.created_at.strftime("%d %b %Y, %I:%M %p") }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="dashboard-empty-state">
+                    <i class="bi bi-arrow-left-right"></i>
+                    <h5>No Recent Transactions</h5>
+                    <p>Your banking transactions will appear here once they have been recorded.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+        <!-- CUSTOMER SUPPORT -->
+<div class="col-md-6 col-lg-4">
+
+    <div class="card shadow-sm border-0 h-100">
+
+        <div class="card-body p-4">
+
+            <i class="bi bi-headset text-primary"
+               style="font-size: 38px;"></i>
+
+            <h5 class="mt-3">Customer Support</h5>
+
+            <p class="text-muted">
+                Submit banking issues, report transaction problems
+                and track your support requests.
+            </p>
+
+            <a href="{{ url_for('main.create_support_ticket') }}"
+               class="btn btn-primary w-100">
+                Submit a Support Case
+            </a>
+
+            <a href="{{ url_for('main.my_support_tickets') }}"
+               class="btn btn-outline-secondary w-100 mt-2">
+                View My Cases
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</section>
+
+{% endblock %}

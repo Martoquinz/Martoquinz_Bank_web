@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Mobile Wallet History | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Mobile Wallet History</h2>
+            <p class="text-muted mb-0">
+                View your simulated mobile wallet transactions.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.mobile_wallet') }}"
+           class="btn btn-outline-primary mt-2">
+            Back to Mobile Wallet
+        </a>
+    </div>
+
+    <!-- WALLET SUMMARY -->
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+                    <small class="text-muted">Wallet Number</small>
+                    <h5 class="fw-bold">
+                        {{ wallet.phone_number }}
+                    </h5>
+                </div>
+
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <small class="text-muted">Available Wallet Balance</small>
+                    <h3 class="fw-bold text-success">
+                        KES {{ "{:,.2f}".format(wallet.balance) }}
+                    </h3>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Transaction Records</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            {% if transactions %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Reference</th>
+                            <th>Date</th>
+                            <th>Transaction Type</th>
+                            <th>Direction</th>
+                            <th>Counterparty</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in transactions %}
+
+                        <tr>
+
+                            <td>
+                                <small class="fw-bold">
+                                    {{ transaction.reference }}
+                                </small>
+                            </td>
+
+                            <td>
+                                <small>
+                                    {% if transaction.date %}
+                                        {{ transaction.date.strftime('%d %b %Y, %H:%M') }}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </small>
+                            </td>
+
+                            <td>
+                                {{ transaction.type.replace('_', ' ') }}
+                            </td>
+
+                            <td>
+                                {% if transaction.direction == 'IN' %}
+                                    <span class="badge bg-success">
+                                        MONEY IN
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger">
+                                        MONEY OUT
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <small>
+                                    {{ transaction.counterparty }}
+                                </small>
+                            </td>
+
+                            <td class="fw-bold">
+                                KES {{ "{:,.2f}".format(transaction.amount) }}
+                            </td>
+
+                            <td>
+                                {% if transaction.status == 'COMPLETED' %}
+                                    <span class="badge bg-success">
+                                        {{ transaction.status }}
+                                    </span>
+                                {% elif transaction.status == 'PENDING' %}
+                                    <span class="badge bg-warning text-dark">
+                                        {{ transaction.status }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ transaction.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <h5 class="text-muted">No Transactions Found</h5>
+
+                <p class="text-muted mb-3">
+                    Your mobile wallet transaction history will appear here
+                    whenever you make or receive a simulated transfer.
+                </p>
+
+                <a href="{{ url_for('main.mobile_wallet') }}"
+                   class="btn btn-primary">
+                    Go to Mobile Wallet
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <strong>Simulation Notice:</strong>
+        All wallet balances, numbers and transactions displayed
+        on this page are fictional records for the Martoquinz Bank
+        educational banking simulation.
+    </div>
+
+</div>
+
+{% endblock %}

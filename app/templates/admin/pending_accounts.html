@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block title %}Pending Account Applications | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4 admin-dashboard">
+
+    <!-- PAGE HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div class="d-flex align-items-center">
+
+            <img
+                src="{{ url_for('static', filename='images/BANK_LOGO.jpg') }}"
+                alt="Martoquinz Bank Logo"
+                style="width:65px; height:65px; object-fit:contain;"
+                class="me-3"
+            >
+
+            <div>
+                <h3 class="fw-bold mb-1">
+                    Account Applications
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Review and manage pending customer applications.
+                </p>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('main.admin_dashboard') }}"
+           class="btn btn-outline-secondary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- APPLICATION SUMMARY -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <p class="text-muted mb-1">
+                        Pending Applications
+                    </p>
+
+                    <h2 class="fw-bold text-warning">
+                        {{ pending_accounts|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- APPLICATION TABLE -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">
+                Applications Awaiting Review
+            </h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Account Number</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Account Type</th>
+                            <th>Opening Date</th>
+                            <th>Balance</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for account in pending_accounts %}
+
+                        <tr>
+
+                            <td class="fw-semibold">
+                                {{ account.account_number }}
+                            </td>
+
+                            <td>
+                                {{ account.owner.profile.full_name
+                                   if account.owner.profile
+                                   else account.owner.username }}
+                            </td>
+
+                            <td>
+                                {{ account.owner.email }}
+                            </td>
+
+                            <td>
+                                {{ account.account_type.title() }}
+                            </td>
+
+                            <td>
+                                {{ account.created_at.strftime('%d %b %Y') }}
+                            </td>
+
+                            <td>
+                                KES {{ "{:,.2f}".format(account.balance) }}
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex gap-2">
+
+                                    <!-- APPROVE -->
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'main.approve_account',
+                                            account_id=account.id
+                                        ) }}"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-sm btn-success"
+                                            onclick="return confirm(
+                                                'Are you sure you want to approve this application?'
+                                            );"
+                                        >
+                                            Approve
+                                        </button>
+
+                                    </form>
+
+
+                                    <!-- REJECT -->
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-danger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#rejectModal{{ account.id }}"
+                                    >
+                                        Reject
+                                    </button>
+
+                                </div>
+
+
+                                <!-- REJECTION MODAL -->
+
+                                <div
+                                    class="modal fade"
+                                    id="rejectModal{{ account.id }}"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                >
+
+                                    <div class="modal-dialog">
+
+                                        <div class="modal-content">
+
+                                            <form
+                                                method="POST"
+                                                action="{{ url_for(
+                                                    'main.reject_account',
+                                                    account_id=account.id
+                                                ) }}"
+                                            >
+
+                                                <div class="modal-header">
+
+                                                    <h5 class="modal-title">
+                                                        Reject Application
+                                                    </h5>
+
+                                                    <button
+                                                        type="button"
+                                                        class="btn-close"
+                                                        data-bs-dismiss="modal"
+                                                    ></button>
+
+                                                </div>
+
+
+                                                <div class="modal-body">
+
+                                                    <p>
+                                                        You are rejecting account:
+                                                    </p>
+
+                                                    <strong>
+                                                        {{ account.account_number }}
+                                                    </strong>
+
+                                                    <div class="mt-3">
+
+                                                        <label class="form-label">
+                                                            Reason for rejection
+                                                        </label>
+
+                                                        <textarea
+                                                            name="rejection_reason"
+                                                            class="form-control"
+                                                            rows="4"
+                                                            maxlength="500"
+                                                            required
+                                                            placeholder="Enter the reason for rejecting this application..."
+                                                        ></textarea>
+
+                                                    </div>
+
+                                                </div>
+
+
+                                                <div class="modal-footer">
+
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-secondary"
+                                                        data-bs-dismiss="modal"
+                                                    >
+                                                        Cancel
+                                                    </button>
+
+                                                    <button
+                                                        type="submit"
+                                                        class="btn btn-danger"
+                                                    >
+                                                        Confirm Rejection
+                                                    </button>
+
+                                                </div>
+
+                                                <input
+                                                    type="hidden"
+                                                    name="csrf_token"
+                                                    value="{{ csrf_token() }}"
+                                                >
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    No Pending Applications
+                                </h5>
+
+                                <p class="text-muted mb-0">
+                                    All account applications have been processed.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

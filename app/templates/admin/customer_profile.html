@@ -1,0 +1,951 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Profile | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4 admin-dashboard">
+
+    <!-- ================================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ================================================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-person-vcard me-2"></i>
+                Customer Profile
+            </h2>
+
+            <p class="text-muted mb-0">
+                Complete customer banking information and account management.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.customer_management') }}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Customers
+
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- PERSONAL INFORMATION -->
+    <!-- ALWAYS VISIBLE -->
+    <!-- ================================================= -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white py-3">
+
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-person-lines-fill me-2"></i>
+                Personal Information
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Full Name</small>
+
+                    <h6>
+                        {{ profile.full_name if profile else "N/A" }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Username</small>
+
+                    <h6>{{ customer.username }}</h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Email Address</small>
+
+                    <h6>{{ customer.email }}</h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Phone Number</small>
+
+                    <h6>
+                        {{ profile.phone if profile else "N/A" }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Occupation</small>
+
+                    <h6>
+                        {{ profile.occupation if profile else "N/A" }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Address</small>
+
+                    <h6>
+                        {{ profile.address if profile else "N/A" }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Registration Date</small>
+
+                    <h6>
+                        {{ customer.created_at.strftime('%d %B %Y') }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">Customer Status</small>
+
+                    <h6>
+
+                        {% if customer.is_active %}
+
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Suspended
+                            </span>
+
+                        {% endif %}
+
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <small class="text-muted">KYC Status</small>
+
+                    <h6>
+                        {{ profile.kyc_status if profile else "INCOMPLETE" }}
+                    </h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CUSTOMER BANK ACCOUNTS -->
+    <!-- COLLAPSIBLE SECTION -->
+    <!-- ================================================= -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white py-3">
+
+            <button
+                class="btn btn-link text-decoration-none text-dark fw-bold p-0"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#customerAccounts"
+                aria-expanded="false"
+                aria-controls="customerAccounts">
+
+                <i class="bi bi-bank me-2"></i>
+
+                Customer Bank Accounts
+
+                <i class="bi bi-chevron-down ms-2"></i>
+
+            </button>
+
+            <small class="text-muted d-block mt-1">
+                View and manage individual customer accounts.
+            </small>
+
+        </div>
+
+
+        <div class="collapse" id="customerAccounts">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Account Number</th>
+                                <th>Account Type</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                                <th>Date Opened</th>
+                                <th>Management</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for account in accounts %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        {{ account.account_number }}
+                                    </strong>
+                                </td>
+
+
+                                <td>
+                                    {{ account.account_type|title }}
+                                </td>
+
+
+                                <td>
+                                    KES {{ "{:,.2f}".format(account.balance) }}
+                                </td>
+
+
+                                <td>
+
+                                    {% if account.status == "ACTIVE" %}
+
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                    {% elif account.status == "PENDING" %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+
+                                    {% elif account.status == "SUSPENDED" %}
+
+                                        <span class="badge bg-danger">
+                                            Suspended
+                                        </span>
+
+                                    {% elif account.status == "REJECTED" %}
+
+                                        <span class="badge bg-dark">
+                                            Rejected
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ account.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+                                    {{ account.created_at.strftime('%d %b %Y') }}
+                                </td>
+
+
+                                <td>
+
+                                    {% if account.status == "ACTIVE" %}
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#suspendModal{{ account.id }}">
+
+                                            <i class="bi bi-lock me-1"></i>
+                                            Suspend
+
+                                        </button>
+
+
+                                    {% elif account.status == "SUSPENDED" %}
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-success"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#reactivateModal{{ account.id }}">
+
+                                            <i class="bi bi-unlock me-1"></i>
+                                            Reactivate
+
+                                        </button>
+
+
+                                    {% else %}
+
+                                        <span class="text-muted small">
+                                            Unavailable
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+
+                            {% else %}
+
+                            <tr>
+
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+
+                                    <i class="bi bi-info-circle me-1"></i>
+
+                                    This customer has no bank accounts yet.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- ACCOUNT SUSPENSION AND REACTIVATION MODALS -->
+                <!-- MODALS ARE OUTSIDE THE TABLE -->
+                <!-- ================================================= -->
+
+                {% for account in accounts %}
+
+
+                    <!-- SUSPENSION MODAL -->
+
+                    {% if account.status == "ACTIVE" %}
+
+                    <div class="modal fade"
+                         id="suspendModal{{ account.id }}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+
+                            <div class="modal-content">
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'main.suspend_customer_account',
+                                          account_id=account.id
+                                      ) }}">
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+
+                                    <div class="modal-header bg-danger text-white">
+
+                                        <h5 class="modal-title">
+
+                                            <i class="bi bi-lock me-2"></i>
+                                            Suspend Bank Account
+
+                                        </h5>
+
+                                        <button
+                                            type="button"
+                                            class="btn-close btn-close-white"
+                                            data-bs-dismiss="modal">
+                                        </button>
+
+                                    </div>
+
+
+                                    <div class="modal-body">
+
+                                        <div class="alert alert-warning">
+
+                                            You are about to suspend this bank account.
+                                            This action will change its status.
+
+                                        </div>
+
+
+                                        <p class="mb-2">
+
+                                            <strong>Account Number:</strong>
+
+                                            {{ account.account_number }}
+
+                                        </p>
+
+
+                                        <p class="mb-3">
+
+                                            <strong>Account Type:</strong>
+
+                                            {{ account.account_type|title }}
+
+                                        </p>
+
+
+                                        <label class="form-label fw-semibold">
+
+                                            Reason for suspension
+
+                                        </label>
+
+
+                                        <textarea
+                                            name="reason"
+                                            class="form-control"
+                                            rows="4"
+                                            maxlength="500"
+                                            placeholder="Enter the reason for suspending this account..."
+                                            required></textarea>
+
+
+                                        <small class="text-muted">
+                                            Maximum 500 characters.
+                                        </small>
+
+                                    </div>
+
+
+                                    <div class="modal-footer">
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-secondary"
+                                            data-bs-dismiss="modal">
+
+                                            Cancel
+
+                                        </button>
+
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-danger">
+
+                                            <i class="bi bi-lock me-1"></i>
+                                            Confirm Suspension
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+
+                    <!-- REACTIVATION MODAL -->
+
+                    {% if account.status == "SUSPENDED" %}
+
+                    <div class="modal fade"
+                         id="reactivateModal{{ account.id }}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+
+                            <div class="modal-content">
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'main.reactivate_customer_account',
+                                          account_id=account.id
+                                      ) }}">
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+
+                                    <div class="modal-header bg-success text-white">
+
+                                        <h5 class="modal-title">
+
+                                            <i class="bi bi-unlock me-2"></i>
+                                            Reactivate Bank Account
+
+                                        </h5>
+
+                                        <button
+                                            type="button"
+                                            class="btn-close btn-close-white"
+                                            data-bs-dismiss="modal">
+                                        </button>
+
+                                    </div>
+
+
+                                    <div class="modal-body">
+
+                                        <div class="alert alert-info">
+
+                                            You are about to reactivate this suspended bank account.
+
+                                        </div>
+
+
+                                        <p class="mb-2">
+
+                                            <strong>Account Number:</strong>
+
+                                            {{ account.account_number }}
+
+                                        </p>
+
+
+                                        <p class="mb-3">
+
+                                            <strong>Account Type:</strong>
+
+                                            {{ account.account_type|title }}
+
+                                        </p>
+
+
+                                        <label class="form-label fw-semibold">
+
+                                            Reason for reactivation
+
+                                        </label>
+
+
+                                        <textarea
+                                            name="reason"
+                                            class="form-control"
+                                            rows="4"
+                                            maxlength="500"
+                                            placeholder="Enter the reason for reactivating this account..."
+                                            required></textarea>
+
+
+                                        <small class="text-muted">
+                                            Maximum 500 characters.
+                                        </small>
+
+                                    </div>
+
+
+                                    <div class="modal-footer">
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-secondary"
+                                            data-bs-dismiss="modal">
+
+                                            Cancel
+
+                                        </button>
+
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-success">
+
+                                            <i class="bi bi-unlock me-1"></i>
+                                            Confirm Reactivation
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- ACCOUNT MANAGEMENT HISTORY -->
+    <!-- COLLAPSIBLE SECTION -->
+    <!-- ================================================= -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white py-3">
+
+            <button
+                class="btn btn-link text-decoration-none text-dark fw-bold p-0"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#accountHistory"
+                aria-expanded="false"
+                aria-controls="accountHistory">
+
+                <i class="bi bi-clock-history me-2"></i>
+
+                Account Management History
+
+                <i class="bi bi-chevron-down ms-2"></i>
+
+            </button>
+
+            <small class="text-muted d-block mt-1">
+                Administrative activities performed on this customer's accounts.
+            </small>
+
+        </div>
+
+
+        <div class="collapse" id="accountHistory">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Date</th>
+                                <th>Account Number</th>
+                                <th>Action</th>
+                                <th>Administrator</th>
+                                <th>Reason</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for log in audit_logs %}
+
+                            <tr>
+
+                                <td>
+                                    {{ log.created_at.strftime('%d %b %Y %H:%M') }}
+                                </td>
+
+
+                                <td>
+                                    {{ log.account.account_number }}
+                                </td>
+
+
+                                <td>
+
+                                    {% if log.action == "SUSPENDED" %}
+
+                                        <span class="badge bg-danger">
+                                            Suspended
+                                        </span>
+
+                                    {% elif log.action == "REACTIVATED" %}
+
+                                        <span class="badge bg-success">
+                                            Reactivated
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ log.action }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+                                    {{ log.administrator.username }}
+                                </td>
+
+
+                                <td>
+                                    {{ log.reason }}
+                                </td>
+
+                            </tr>
+
+
+                            {% else %}
+
+                            <tr>
+
+                                <td colspan="5"
+                                    class="text-center text-muted py-4">
+
+                                    <i class="bi bi-clock me-1"></i>
+
+                                    No account management activities recorded.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CUSTOMER SUPPORT CONVERSATIONS -->
+    <!-- COLLAPSIBLE SECTION -->
+    <!-- ================================================= -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white py-3">
+
+            <button
+                class="btn btn-link text-decoration-none text-dark fw-bold p-0"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#customerConversations"
+                aria-expanded="false"
+                aria-controls="customerConversations">
+
+                <i class="bi bi-chat-dots me-2"></i>
+
+                Customer Conversations
+
+                <i class="bi bi-chevron-down ms-2"></i>
+
+            </button>
+
+            <small class="text-muted d-block mt-1">
+                Review and respond to support cases raised by this customer.
+            </small>
+
+        </div>
+
+
+        <div class="collapse" id="customerConversations">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Case ID</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for ticket in support_tickets %}
+
+                            <tr>
+
+                                <td>
+                                    #{{ ticket.id }}
+                                </td>
+
+
+                                <td>
+                                    {{ ticket.subject }}
+                                </td>
+
+
+                                <td>
+                                    {{ ticket.category }}
+                                </td>
+
+
+                                <td>
+                                    {{ ticket.created_at.strftime('%d %b %Y %H:%M') }}
+                                </td>
+
+
+                                <td>
+
+                                    {% if ticket.status == "OPEN" %}
+
+                                        <span class="badge bg-danger">
+                                            Open
+                                        </span>
+
+                                    {% elif ticket.status == "IN_PROGRESS" %}
+
+                                        <span class="badge bg-primary">
+                                            In Progress
+                                        </span>
+
+                                    {% elif ticket.status == "AWAITING_CUSTOMER" %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Awaiting Customer
+                                        </span>
+
+                                    {% elif ticket.status == "RESOLVED" %}
+
+                                        <span class="badge bg-success">
+                                            Resolved
+                                        </span>
+
+                                    {% elif ticket.status == "CLOSED" %}
+
+                                        <span class="badge bg-secondary">
+                                            Closed
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ ticket.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    <a href="{{ url_for(
+                                        'main.admin_support_ticket_detail',
+                                        ticket_id=ticket.id
+                                    ) }}"
+                                       class="btn btn-sm btn-outline-primary">
+
+                                        <i class="bi bi-chat-dots me-1"></i>
+                                        View Conversation
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+
+                            {% else %}
+
+                            <tr>
+
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+
+                                    <i class="bi bi-chat-square me-1"></i>
+
+                                    This customer has not submitted any support cases.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

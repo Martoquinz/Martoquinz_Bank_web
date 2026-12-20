@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Account Details | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-content-card">
+
+            <div class="text-center mb-4">
+
+                <img
+                    src="{{ url_for('static', filename='images/BANK_LOGO.jpg') }}"
+                    alt="Martoquinz Bank Logo"
+                    class="mq-logo-image mb-3"
+                >
+
+                <span class="section-label">ACCOUNT INFORMATION</span>
+
+                <h2>Account Details</h2>
+
+            </div>
+
+
+            <div class="account-details-panel">
+
+                <div class="account-detail-row">
+
+                    <span>Account Number</span>
+
+                    <strong>{{ account.account_number }}</strong>
+
+                </div>
+
+
+                <div class="account-detail-row">
+
+                    <span>Account Type</span>
+
+                    <strong>{{ account.account_type|title }}</strong>
+
+                </div>
+
+
+                <div class="account-detail-row">
+
+                    <span>Account Balance</span>
+
+                    <strong>
+                        KES {{ "{:,.2f}".format(account.balance) }}
+                    </strong>
+
+                </div>
+
+
+                <div class="account-detail-row">
+
+                    <span>Account Status</span>
+
+                    <strong>{{ account.status|title }}</strong>
+
+                </div>
+
+
+                <div class="account-detail-row">
+
+                    <span>Account Opening Date</span>
+
+                    <strong>
+                        {{ account.created_at.strftime('%d %B %Y') }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="alert alert-info mt-4">
+
+                <i class="bi bi-shield-check"></i>
+
+                Keep your account information confidential.
+
+            </div>
+
+
+            <a href="{{ url_for('main.accounts') }}"
+               class="btn btn-outline-secondary mt-3">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to My Accounts
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
