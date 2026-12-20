@@ -21,19 +21,11 @@
 
         <a href="{{ url_for('main.create_support_ticket') }}"
            class="btn btn-primary">
-
             <i class="bi bi-plus-circle me-2"></i>
             Submit New Case
-
         </a>
-        <a href="{{ url_for('main.customer_support_ticket_detail',
-                    ticket_id=ticket.id) }}"
-   class="btn btn-sm btn-primary">
-    <i class="bi bi-chat-dots"></i> View Conversation
-</a>
 
     </div>
-
 
     <!-- SUPPORT CASES -->
     <div class="card shadow-sm border-0">
@@ -47,15 +39,14 @@
                     <table class="table table-hover align-middle">
 
                         <thead class="table-light">
-
                             <tr>
                                 <th>Case Reference</th>
                                 <th>Subject</th>
                                 <th>Category</th>
                                 <th>Date Submitted</th>
                                 <th>Status</th>
+                                <th>Action</th>
                             </tr>
-
                         </thead>
 
                         <tbody>
@@ -83,43 +74,35 @@
                                     <td>
 
                                         {% if ticket.status == "OPEN" %}
-
-                                            <span class="badge bg-warning text-dark">
-                                                Open
-                                            </span>
+                                            <span class="badge bg-warning text-dark">Open</span>
 
                                         {% elif ticket.status == "IN_PROGRESS" %}
-
-                                            <span class="badge bg-primary">
-                                                In Progress
-                                            </span>
+                                            <span class="badge bg-primary">In Progress</span>
 
                                         {% elif ticket.status == "AWAITING_CUSTOMER" %}
-
-                                            <span class="badge bg-info text-dark">
-                                                Awaiting Customer
-                                            </span>
+                                            <span class="badge bg-info text-dark">Awaiting Customer</span>
 
                                         {% elif ticket.status == "RESOLVED" %}
-
-                                            <span class="badge bg-success">
-                                                Resolved
-                                            </span>
+                                            <span class="badge bg-success">Resolved</span>
 
                                         {% elif ticket.status == "CLOSED" %}
-
-                                            <span class="badge bg-secondary">
-                                                Closed
-                                            </span>
+                                            <span class="badge bg-secondary">Closed</span>
 
                                         {% else %}
-
                                             <span class="badge bg-dark">
                                                 {{ ticket.status|title }}
                                             </span>
 
                                         {% endif %}
 
+                                    </td>
+
+                                    <td>
+                                        <a href="{{ url_for('main.customer_support_ticket_detail', ticket_id=ticket.id) }}"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-chat-dots me-1"></i>
+                                            View Conversation
+                                        </a>
                                     </td>
 
                                 </tr>
@@ -147,9 +130,7 @@
 
                     <a href="{{ url_for('main.create_support_ticket') }}"
                        class="btn btn-primary mt-2">
-
                         Submit Your First Case
-
                     </a>
 
                 </div>
@@ -159,7 +140,6 @@
         </div>
 
     </div>
-
 
     <!-- INFORMATION -->
     <div class="alert alert-info mt-4">
