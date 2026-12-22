@@ -113,7 +113,6 @@ class CustomerProfile(db.Model):
         default=datetime.utcnow,
         nullable=False
     )
-
 # =========================================================
 # BANK ACCOUNT MODEL
 # =========================================================
@@ -315,8 +314,6 @@ class JointAccount(db.Model):
         cascade="all, delete-orphan",
         lazy=True
     )
-
-
 # =========================================================
 # JOINT ACCOUNT MEMBERS
 # =========================================================
@@ -333,15 +330,45 @@ class JointAccountMember(db.Model):
         nullable=False
     )
 
+    # Linked customer account.
+    # NULL until an invited applicant registers.
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id"),
-        nullable=False
+        nullable=True
     )
 
     invited_by_user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    # Details supplied during joint-account application
+    applicant_name = db.Column(
+        db.String(150),
+        nullable=False
+    )
+
+    applicant_national_id = db.Column(
+        db.String(30),
+        nullable=True
+    )
+
+    applicant_phone = db.Column(
+        db.String(30),
+        nullable=True
+    )
+
+    applicant_email = db.Column(
+        db.String(120),
+        nullable=False
+    )
+
+    # PENDING_REGISTRATION, REGISTERED, VERIFIED
+    registration_status = db.Column(
+        db.String(30),
+        default="PENDING_REGISTRATION",
         nullable=False
     )
 
@@ -469,6 +496,134 @@ class Transaction(db.Model):
         "MobileWallet",
         foreign_keys=[recipient_wallet_id],
         back_populates="transactions_received"
+    )
+# =========================================================
+# LARGE INCOMING TRANSACTION REVIEW
+# =========================================================
+
+class TransactionReview(db.Model):
+
+    __tablename__ = "transaction_reviews"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    transaction_id = db.Column(
+        db.Integer,
+        db.ForeignKey("transactions.id"),
+        unique=True,
+        nullable=False
+    )
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    status = db.Column(
+        db.String(20),
+        default="PENDING",
+        nullable=False
+    )
+
+    evidence_path = db.Column(db.String(255), nullable=True)
+
+    evidence_filename = db.Column(db.String(255), nullable=True)
+
+    customer_note = db.Column(db.Text, nullable=True)
+
+    submitted_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    reviewed_by = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=True
+    )
+
+    admin_comment = db.Column(db.Text, nullable=True)
+
+    reviewed_at = db.Column(db.DateTime, nullable=True)
+
+    transaction = db.relationship(
+        "Transaction",
+        backref=db.backref("review_record", uselist=False)
+    )
+
+    customer = db.relationship(
+        "User",
+        foreign_keys=[user_id]
+    )
+
+    reviewer = db.relationship(
+        "User",
+        foreign_keys=[reviewed_by]
+    )
+
+# =========================================================
+# CUSTOMER PROFILE DEACTIVATION REQUEST
+# =========================================================
+
+class CustomerDeactivationRequest(db.Model):
+
+    __tablename__ = "customer_deactivation_requests"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    reason = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    # PENDING, APPROVED or REJECTED
+    status = db.Column(
+        db.String(20),
+        default="PENDING",
+        nullable=False
+    )
+
+    admin_comment = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    reviewed_by = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=True
+    )
+
+    requested_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    reviewed_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    customer = db.relationship(
+        "User",
+        foreign_keys=[user_id]
+    )
+
+    reviewer = db.relationship(
+        "User",
+        foreign_keys=[reviewed_by]
     )
 
 # =========================================================
@@ -787,6 +942,79 @@ class AccountAuditLog(db.Model):
     )
 
     administrator = db.relationship("User")
+# =========================================================
+# ACCOUNT CLOSURE REQUESTS
+# =========================================================
+
+class AccountClosureRequest(db.Model):
+
+    __tablename__ = "account_closure_requests"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    account_id = db.Column(
+        db.Integer,
+        db.ForeignKey("bank_accounts.id"),
+        nullable=False
+    )
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    reason = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    # PENDING, APPROVED or REJECTED
+    status = db.Column(
+        db.String(20),
+        default="PENDING",
+        nullable=False
+    )
+
+    admin_comment = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    reviewed_by = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=True
+    )
+
+    requested_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    reviewed_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    account = db.relationship(
+        "BankAccount",
+        backref=db.backref("closure_requests", lazy=True)
+    )
+
+    customer = db.relationship(
+        "User",
+        foreign_keys=[user_id]
+    )
+
+    reviewer = db.relationship(
+        "User",
+        foreign_keys=[reviewed_by]
+    )
     # =========================================================
 # PRIVATE SUPPORT INVESTIGATION NOTES
 # =========================================================
@@ -1025,3 +1253,403 @@ class SupportResolution(db.Model):
     account = db.relationship("BankAccount")
 
     wallet = db.relationship("MobileWallet")
+
+    # =========================================================
+# MARTOQUINZ PRECIOUS METALS VAULT
+# =========================================================
+
+class PreciousMetal(db.Model):
+
+    __tablename__ = "precious_metals"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    name = db.Column(db.String(50), unique=True, nullable=False)
+
+    symbol = db.Column(db.String(10), unique=True, nullable=False)
+
+    unit = db.Column(db.String(20), default="GRAM", nullable=False)
+
+    is_active = db.Column(db.Boolean, default=True, nullable=False)
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+
+class MetalPrice(db.Model):
+
+    __tablename__ = "metal_prices"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    metal_id = db.Column(
+        db.Integer,
+        db.ForeignKey("precious_metals.id"),
+        nullable=False
+    )
+
+    customer_buy_price = db.Column(
+        db.Numeric(15, 4),
+        nullable=False
+    )
+
+    bank_buyback_price = db.Column(
+        db.Numeric(15, 4),
+        nullable=False
+    )
+
+    effective_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    is_active = db.Column(
+        db.Boolean,
+        default=True,
+        nullable=False
+    )
+
+    metal = db.relationship(
+        "PreciousMetal",
+        backref=db.backref("prices", lazy=True)
+    )
+
+
+class MetalHolding(db.Model):
+
+    __tablename__ = "metal_holdings"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    metal_id = db.Column(
+        db.Integer,
+        db.ForeignKey("precious_metals.id"),
+        nullable=False
+    )
+
+    quantity_grams = db.Column(
+        db.Numeric(20, 6),
+        default=Decimal("0"),
+        nullable=False
+    )
+
+    updated_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
+        nullable=False
+    )
+
+    customer = db.relationship("User")
+
+    metal = db.relationship("PreciousMetal")
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "metal_id",
+            name="unique_customer_metal_holding"
+        ),
+    )
+
+
+class MetalTransaction(db.Model):
+
+    __tablename__ = "metal_transactions"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    reference = db.Column(
+        db.String(60),
+        unique=True,
+        nullable=False
+    )
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    account_id = db.Column(
+        db.Integer,
+        db.ForeignKey("bank_accounts.id"),
+        nullable=False
+    )
+
+    metal_id = db.Column(
+        db.Integer,
+        db.ForeignKey("precious_metals.id"),
+        nullable=False
+    )
+
+    transaction_type = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    quantity_grams = db.Column(
+        db.Numeric(20, 6),
+        nullable=False
+    )
+
+    price_per_gram = db.Column(
+        db.Numeric(15, 4),
+        nullable=False
+    )
+
+    total_amount = db.Column(
+        db.Numeric(15, 2),
+        nullable=False
+    )
+
+    status = db.Column(
+        db.String(20),
+        default="COMPLETED",
+        nullable=False
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    customer = db.relationship("User")
+
+    account = db.relationship("BankAccount")
+
+    metal = db.relationship("PreciousMetal")
+
+    # =========================================================
+# FOREX CURRENCY MODEL
+# =========================================================
+
+class ForexCurrency(db.Model):
+
+    __tablename__ = "forex_currencies"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    currency_code = db.Column(
+        db.String(3),
+        unique=True,
+        nullable=False
+    )
+
+    currency_name = db.Column(
+        db.String(100),
+        nullable=False
+    )
+
+    symbol = db.Column(
+        db.String(10),
+        nullable=True
+    )
+
+    is_active = db.Column(
+        db.Boolean,
+        default=True,
+        nullable=False
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+    rates = db.relationship(
+        "ForexRate",
+        back_populates="currency",
+        lazy="select",
+        order_by="ForexRate.effective_at.desc()"
+    )
+# =========================================================
+# FOREX EXCHANGE RATE MODEL
+# =========================================================
+
+class ForexRate(db.Model):
+
+    __tablename__ = "forex_rates"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    currency_id = db.Column(
+        db.Integer,
+        db.ForeignKey("forex_currencies.id"),
+        nullable=False
+    )
+
+    # KES required to buy one unit of foreign currency
+    customer_buy_rate = db.Column(
+        db.Numeric(15, 4),
+        nullable=False
+    )
+
+    # KES paid by the bank for one unit of foreign currency
+    bank_buyback_rate = db.Column(
+        db.Numeric(15, 4),
+        nullable=False
+    )
+
+    effective_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    is_active = db.Column(
+        db.Boolean,
+        default=True,
+        nullable=False
+    )
+
+    currency = db.relationship(
+        "ForexCurrency",
+        back_populates="rates"
+    )
+
+
+# =========================================================
+# CUSTOMER FOREX WALLET MODEL
+# =========================================================
+
+class ForexWallet(db.Model):
+
+    __tablename__ = "forex_wallets"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    currency_id = db.Column(
+        db.Integer,
+        db.ForeignKey("forex_currencies.id"),
+        nullable=False
+    )
+
+    balance = db.Column(
+        db.Numeric(20, 6),
+        default=Decimal("0"),
+        nullable=False
+    )
+
+    status = db.Column(
+        db.String(20),
+        default="ACTIVE",
+        nullable=False
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    updated_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
+        nullable=False
+    )
+
+    customer = db.relationship("User")
+
+    currency = db.relationship("ForexCurrency")
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "currency_id",
+            name="unique_customer_forex_wallet"
+        ),
+    )
+
+
+# =========================================================
+# FOREX TRANSACTION MODEL
+# =========================================================
+
+class ForexTransaction(db.Model):
+
+    __tablename__ = "forex_transactions"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    reference = db.Column(
+        db.String(60),
+        unique=True,
+        nullable=False
+    )
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    account_id = db.Column(
+        db.Integer,
+        db.ForeignKey("bank_accounts.id"),
+        nullable=False
+    )
+
+    currency_id = db.Column(
+        db.Integer,
+        db.ForeignKey("forex_currencies.id"),
+        nullable=False
+    )
+
+    transaction_type = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    foreign_amount = db.Column(
+        db.Numeric(20, 6),
+        nullable=False
+    )
+
+    exchange_rate = db.Column(
+        db.Numeric(15, 4),
+        nullable=False
+    )
+
+    kes_amount = db.Column(
+        db.Numeric(15, 2),
+        nullable=False
+    )
+
+    status = db.Column(
+        db.String(20),
+        default="COMPLETED",
+        nullable=False
+    )
+
+    description = db.Column(db.Text)
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    customer = db.relationship("User")
+
+    account = db.relationship("BankAccount")
+
+    currency = db.relationship("ForexCurrency")

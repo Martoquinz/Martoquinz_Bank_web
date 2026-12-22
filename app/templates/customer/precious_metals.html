@@ -1,0 +1,573 @@
+{% extends "base.html" %}
+
+{% block title %}Precious Metals Vault | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <span class="text-uppercase text-muted small fw-bold">
+                MARTOQUINZ BANK SERVICES
+            </span>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-gem text-warning"></i>
+                Precious Metals Vault
+            </h2>
+            <p class="text-muted mb-0">
+                Buy, hold and sell virtual precious metals using your savings account.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}"
+           class="btn btn-outline-secondary mt-3 mt-md-0">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- SIMULATION NOTICE -->
+    <div class="alert alert-warning border-0 shadow-sm mb-4">
+        <div class="d-flex align-items-start">
+            <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+
+            <div>
+                <strong>SIMULATION ONLY</strong>
+                <p class="mb-0">
+                    This is an educational banking simulation.
+                    No physical precious metals are purchased, stored or delivered.
+                    All displayed prices and metal holdings are demonstration values,
+                    not actual market quotations or investment offers.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AVAILABLE METALS -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-bar-chart-line text-primary"></i>
+                Available Precious Metals
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if metals %}
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Metal</th>
+                            <th>Symbol</th>
+                            <th>Unit</th>
+                            <th>Customer Buy Price</th>
+                            <th>Bank Buyback Price</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for metal in metals %}
+                        {% set price = metal_prices.get(metal.id) %}
+
+                        <tr>
+                            <td class="fw-semibold">
+                                <i class="bi bi-gem text-warning me-2"></i>
+                                {{ metal.name }}
+                            </td>
+
+                            <td>{{ metal.symbol }}</td>
+
+                            <td>{{ metal.unit }}</td>
+
+                            <td>
+                                {% if price %}
+                                    KES {{ "{:,.4f}".format(price.customer_buy_price) }}
+                                {% else %}
+                                    <span class="text-muted">Not available</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if price %}
+                                    KES {{ "{:,.4f}".format(price.bank_buyback_price) }}
+                                {% else %}
+                                    <span class="text-muted">Not available</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if price %}
+                                    <span class="badge bg-success">Available</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Price unavailable</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-4">
+                <i class="bi bi-gem display-4 text-muted"></i>
+                <h6 class="mt-3">No metals available</h6>
+                <p class="text-muted mb-0">
+                    There are currently no active precious metals in the vault.
+                </p>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- PURCHASE METALS -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-cart-plus text-success"></i>
+                Purchase Precious Metals
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if savings_accounts and metals %}
+
+            <form method="POST"
+                  action="{{ url_for('main.buy_precious_metal') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Select Precious Metal
+                        </label>
+
+                        <select name="metal_id"
+                                class="form-select"
+                                required>
+
+                            <option value="">Choose metal</option>
+
+                            {% for metal in metals %}
+                                {% if metal_prices.get(metal.id) %}
+                                <option value="{{ metal.id }}">
+                                    {{ metal.name }} ({{ metal.symbol }})
+                                </option>
+                                {% endif %}
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Select Savings Account
+                        </label>
+
+                        <select name="account_id"
+                                class="form-select"
+                                required>
+
+                            <option value="">Choose savings account</option>
+
+                            {% for account in savings_accounts %}
+                            <option value="{{ account.id }}">
+                                {{ account.account_number }}
+                                — KES {{ "{:,.2f}".format(account.balance or 0) }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Quantity (Grams)
+                        </label>
+
+                        <input type="number"
+                               name="quantity"
+                               class="form-control"
+                               min="0.000001"
+                               step="0.000001"
+                               placeholder="Enter quantity"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit"
+                            class="btn btn-success">
+                        <i class="bi bi-cart-check"></i>
+                        Purchase Metals
+                    </button>
+                </div>
+
+            </form>
+
+            {% else %}
+
+            <div class="alert alert-info mb-0">
+                {% if not savings_accounts %}
+                    You need an active savings account to purchase precious metals.
+                {% else %}
+                    No metals with active demonstration prices are currently available.
+                {% endif %}
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- CUSTOMER HOLDINGS -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-safe2 text-warning"></i>
+                My Precious Metals Holdings
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if holdings %}
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Metal</th>
+                            <th>Symbol</th>
+                            <th>Quantity Held</th>
+                            <th>Last Updated</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for holding in holdings %}
+
+                        <tr>
+                            <td class="fw-semibold">
+                                {{ holding.metal.name }}
+                            </td>
+
+                            <td>{{ holding.metal.symbol }}</td>
+
+                            <td>
+                                {{ "{:,.6f}".format(holding.quantity_grams) }} grams
+                            </td>
+
+                            <td>
+                                {{ holding.updated_at.strftime("%d %b %Y, %H:%M") }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-4">
+                <i class="bi bi-safe2 display-4 text-muted"></i>
+                <h6 class="mt-3">No metal holdings yet</h6>
+                <p class="text-muted mb-0">
+                    Your purchased precious metals will appear here.
+                </p>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- SELL / LIQUIDATE HOLDINGS -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-cash-coin text-primary"></i>
+                Sell / Liquidate Precious Metals
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if holdings and savings_accounts %}
+
+                {% for holding in holdings %}
+
+                    {% set price = metal_prices.get(holding.metal_id) %}
+
+                    {% if holding.quantity_grams > 0 %}
+
+                    <div class="border rounded p-3 mb-3">
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+
+                            <div>
+                                <h6 class="fw-bold mb-1">
+                                    {{ holding.metal.name }}
+                                    ({{ holding.metal.symbol }})
+                                </h6>
+
+                                <span class="text-muted small">
+                                    Available:
+                                    {{ "{:,.6f}".format(holding.quantity_grams) }}
+                                    grams
+                                </span>
+                            </div>
+
+                            {% if price %}
+                            <div class="text-success fw-semibold">
+                                Buyback: KES
+                                {{ "{:,.4f}".format(price.bank_buyback_price) }}
+                                / gram
+                            </div>
+                            {% else %}
+                            <span class="badge bg-secondary">
+                                Buyback price unavailable
+                            </span>
+                            {% endif %}
+
+                        </div>
+
+                        {% if price and savings_accounts %}
+
+                        <form method="POST"
+                              action="{{ url_for('main.sell_precious_metal') }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <input type="hidden"
+                                   name="metal_id"
+                                   value="{{ holding.metal_id }}">
+
+                            <div class="row g-3 align-items-end">
+
+                                <div class="col-md-4">
+
+                                    <label class="form-label fw-semibold">
+                                        Credit Savings Account
+                                    </label>
+
+                                    <select name="account_id"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">
+                                            Choose savings account
+                                        </option>
+
+                                        {% for account in savings_accounts %}
+                                        <option value="{{ account.id }}">
+                                            {{ account.account_number }}
+                                        </option>
+                                        {% endfor %}
+
+                                    </select>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <label class="form-label fw-semibold">
+                                        Quantity to Sell (Grams)
+                                    </label>
+
+                                    <input type="number"
+                                           name="quantity"
+                                           class="form-control"
+                                           min="0.000001"
+                                           max="{{ holding.quantity_grams }}"
+                                           step="0.000001"
+                                           placeholder="Enter quantity"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <button type="submit"
+                                            class="btn btn-primary w-100">
+                                        <i class="bi bi-arrow-left-right"></i>
+                                        Sell / Liquidate
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% else %}
+
+            <div class="alert alert-info mb-0">
+                {% if not holdings %}
+                    You currently have no precious metals to sell.
+                {% else %}
+                    You need an active savings account to receive liquidation proceeds.
+                {% endif %}
+            </div>
+
+            {% endif %}
+
+            <p class="text-muted small mb-0 mt-3">
+                Liquidation uses the displayed demonstration bank buyback price.
+                Proceeds are credited to the selected savings account.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-clock-history text-primary"></i>
+                Precious Metals Transaction History
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if history %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Reference</th>
+                            <th>Metal</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Price / Gram</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in history %}
+
+                        <tr>
+
+                            <td>
+                                {{ transaction.created_at.strftime("%d %b %Y, %H:%M") }}
+                            </td>
+
+                            <td class="small">
+                                {{ transaction.reference }}
+                            </td>
+
+                            <td>
+                                {{ transaction.metal.name }}
+                            </td>
+
+                            <td>
+                                {% if transaction.transaction_type == "BUY" %}
+                                    <span class="badge bg-success">BUY</span>
+                                {% else %}
+                                    <span class="badge bg-primary">SELL</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ "{:,.6f}".format(transaction.quantity_grams) }}
+                                g
+                            </td>
+
+                            <td>
+                                KES {{ "{:,.4f}".format(transaction.price_per_gram) }}
+                            </td>
+
+                            <td class="fw-semibold">
+                                KES {{ "{:,.2f}".format(transaction.total_amount) }}
+                            </td>
+
+                            <td>
+                                {% if transaction.status == "COMPLETED" %}
+                                    <span class="badge bg-success">
+                                        {{ transaction.status }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ transaction.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-4">
+                <i class="bi bi-receipt display-4 text-muted"></i>
+                <h6 class="mt-3">No transactions recorded</h6>
+                <p class="text-muted mb-0">
+                    Your purchases and sales will appear here.
+                </p>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- FINAL SIMULATION DISCLAIMER -->
+    <div class="text-center text-muted small py-3">
+        <i class="bi bi-shield-check"></i>
+        MARTOQUINZ BANK — PRECIOUS METALS SIMULATION PLATFORM
+        <br>
+        All balances, transactions and prices are virtual demonstration records.
+    </div>
+
+</div>
+
+{% endblock %}

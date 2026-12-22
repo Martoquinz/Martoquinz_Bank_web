@@ -121,9 +121,22 @@ class LoginForm(FlaskForm):
     )
 
     submit = SubmitField("Login")
-
+# =====================================================
+# ACCOUNT APPLICATION FORM
+# =====================================================
 
 class AccountApplicationForm(FlaskForm):
+
+    account_ownership = SelectField(
+        "Account Ownership",
+        choices=[
+            ("personal", "Personal Account"),
+            ("joint", "Joint Account")
+        ],
+        validators=[
+            DataRequired()
+        ]
+    )
 
     account_type = SelectField(
         "Select Account Type",
@@ -137,7 +150,28 @@ class AccountApplicationForm(FlaskForm):
         ]
     )
 
-    submit = SubmitField("Submit Account Application")
+    # Additional joint account holders
+    joint_member_details = TextAreaField(
+        "Additional Account Holders",
+        validators=[]
+    )
+
+    approval_rule = SelectField(
+        "Joint Account Approval Rule",
+        choices=[
+            ("ONE", "At least one additional holder must approve"),
+            ("TWO", "At least two additional holders must approve"),
+            ("ALL", "All accepted additional holders must approve")
+        ],
+        default="ONE",
+        validators=[
+            DataRequired()
+        ]
+    )
+
+    submit = SubmitField(
+        "Continue to Opening Deposit"
+    )
     # =====================================================
 # LOAN APPLICATION FORM
 # =====================================================
@@ -213,4 +247,26 @@ class SupportTicketForm(FlaskForm):
     )
 
     submit = SubmitField("Submit Support Case")
+    # =========================================================
+# BANK CARD APPLICATION FORM
+# =========================================================
+
+class BankCardApplicationForm(FlaskForm):
+
+    account_id = SelectField(
+        "Select Bank Account",
+        coerce=int,
+        validators=[DataRequired()]
+    )
+
+    card_type = SelectField(
+        "Card Type",
+        choices=[
+            ("DEBIT", "Debit Card"),
+            ("CREDIT", "Credit Card")
+        ],
+        validators=[DataRequired()]
+    )
+
+    submit = SubmitField("Submit Card Application")
     

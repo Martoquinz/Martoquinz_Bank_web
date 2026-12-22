@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sell Foreign Currency | Martoquinz Bank{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2><i class="bi bi-arrow-left-right me-2"></i>Sell Foreign Currency</h2>
+        <p class="text-muted">Convert your simulated foreign currency balance back to KES.</p>
+    </div>
+
+    <div class="alert alert-warning">
+        This is an educational simulation. No real currency exchange takes place.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Forex Sale Form</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if wallets and accounts %}
+
+            <form method="POST" action="{{ url_for('main.forex_sell') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label class="form-label">Select Forex Wallet</label>
+
+                    <select name="currency_id" class="form-select" required>
+                        <option value="">Choose currency wallet</option>
+
+                        {% for wallet in wallets %}
+                        <option value="{{ wallet.currency_id }}">
+                            {{ wallet.currency.currency_code }} -
+                            {{ wallet.currency.currency_name }}
+                            (Balance:
+                            {{ "{:,.6f}".format(wallet.balance) }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Credit KES Bank Account</label>
+
+                    <select name="account_id" class="form-select" required>
+                        <option value="">Choose bank account</option>
+
+                        {% for account in accounts %}
+                        <option value="{{ account.id }}">
+                            {{ account.account_number }} -
+                            {{ account.account_type }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Foreign Currency Amount</label>
+
+                    <input type="number"
+                           name="foreign_amount"
+                           class="form-control"
+                           min="0.000001"
+                           step="0.000001"
+                           placeholder="Enter amount to sell"
+                           required>
+                    <small class="text-muted">
+                        Maximum six decimal places. The amount must not exceed
+                        your available wallet balance.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Confirm Simulated Sale
+                </button>
+
+                <a href="{{ url_for('main.forex_dashboard') }}"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+            {% elif not wallets %}
+            <div class="alert alert-info mb-0">
+                You do not have an active foreign currency wallet to sell from.
+            </div>
+
+            {% else %}
+            <div class="alert alert-warning mb-0">
+                You need an active individual bank account to receive the KES proceeds.
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-3">
+                        <i class="bi bi-person-x me-2"></i>
+                        Profile Deactivation
+                    </h3>
+
+                    <p class="text-muted">
+                        Request the deactivation of your
+                        Martoquinz Bank customer profile.
+                    </p>
+
+                    <div class="alert alert-warning">
+                        <strong>Important:</strong>
+                        Profile deactivation disables your
+                        customer login. Your profile, account
+                        history and transaction records will
+                        be preserved.
+                    </div>
+
+                    {% if latest_request and latest_request.status == "PENDING" %}
+
+                        <div class="alert alert-info">
+
+                            <h5>Request Under Review</h5>
+
+                            <p class="mb-1">
+                                Your request is awaiting
+                                administrator review.
+                            </p>
+
+                            <strong>Status:</strong>
+                            {{ latest_request.status }}
+
+                            <p class="mt-2 mb-0">
+                                Submitted:
+                                {{ latest_request.requested_at }}
+                            </p>
+
+                        </div>
+
+                    {% else %}
+
+                        {% if blockers %}
+
+                            <div class="alert alert-danger">
+
+                                <h5>Outstanding Requirements</h5>
+
+                                <p>
+                                    Resolve the following items
+                                    before submitting your request:
+                                </p>
+
+                                <ul class="mb-0">
+                                    {% for blocker in blockers %}
+                                        <li>{{ blocker }}</li>
+                                    {% endfor %}
+                                </ul>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="alert alert-success">
+                                Your profile currently meets
+                                the system's preliminary
+                                deactivation checks.
+                            </div>
+
+                        {% endif %}
+
+                        {% if latest_request and latest_request.status == "REJECTED" %}
+
+                            <div class="alert alert-warning">
+                                Your previous request was rejected.
+
+                                {% if latest_request.admin_comment %}
+                                    <p class="mb-0 mt-2">
+                                        Administrator comment:
+                                        {{ latest_request.admin_comment }}
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                        {% endif %}
+
+                        <form method="POST">
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Reason for deactivation
+                                </label>
+
+                                <textarea
+                                    name="reason"
+                                    class="form-control"
+                                    rows="5"
+                                    minlength="10"
+                                    maxlength="1000"
+                                    required
+                                    placeholder="Explain why you want your customer profile deactivated."
+                                ></textarea>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger"
+                                {% if blockers %}disabled{% endif %}
+                            >
+                                Submit Deactivation Request
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                    <a
+                        href="{{ url_for('main.dashboard') }}"
+                        class="btn btn-outline-secondary mt-3"
+                    >
+                        Return to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

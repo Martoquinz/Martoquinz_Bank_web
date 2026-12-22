@@ -36,3 +36,21 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local database maintenance and diagnostic scripts
+check_database_connection.py
+check_null_values.py
+compare_database_models.py
+create_tidb_schema.py
+inspect_migration_dependencies.py
+inspect_tidb.py
+migrate_*.py
+seed_*.py
+test_tidb_connection.py
+verify_tidb_schema.py
+
+# Local backup and accidental empty templates
+app/routes.py.backup_deactivation
+apptemplatescustomeraccount_closure_request.html
+apptemplatescustomerforex_dashboard.html
+tidb_verification_output.txt

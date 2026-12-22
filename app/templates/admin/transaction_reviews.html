@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction Reviews | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <span class="section-label">ADMINISTRATION</span>
+            <h2>Large Transaction Reviews</h2>
+
+            <p class="text-muted">
+                Review supporting documents submitted for large deposits.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.admin_transactions') }}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            All Transactions
+
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-content-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h5 class="mb-0">
+                Pending Verification
+            </h5>
+
+            <span class="badge bg-warning text-dark">
+                {{ reviews|length }} Pending
+            </span>
+
+        </div>
+
+
+        {% if reviews %}
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Account</th>
+                            <th>Amount</th>
+                            <th>Document</th>
+                            <th>Submitted</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for review in reviews %}
+
+                            {% set transaction = review.transaction %}
+                            {% set account = transaction.recipient %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        {{ transaction.reference }}
+                                    </strong>
+                                </td>
+
+
+                                <td>
+
+                                    {% if account and account.owner.profile %}
+
+                                        {{ account.owner.profile.full_name }}
+
+                                    {% elif account %}
+
+                                        {{ account.owner.username }}
+
+                                    {% else %}
+
+                                        Unknown
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+                                    {% if account %}
+                                        {{ account.account_number }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+
+                                <td class="fw-semibold">
+                                    KES {{ "{:,.2f}".format(transaction.amount) }}
+                                </td>
+
+
+                                <td>
+
+                                    {% if review.evidence_filename %}
+
+                                        <span class="badge bg-success">
+                                            Submitted
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-danger">
+                                            Missing
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+                                    {{ review.submitted_at.strftime("%d %b %Y, %H:%M") }}
+                                </td>
+
+
+                                <td>
+
+                                   <a href="{{ url_for(
+    'main.admin_transaction_review_detail',
+    review_id=review.id
+) }}"
+   class="btn btn-sm btn-primary">
+
+    <i class="bi bi-eye"></i>
+    Review
+
+</a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="text-center py-5">
+
+                <i class="bi bi-clipboard-check display-4 text-muted"></i>
+
+                <h5 class="mt-3">
+                    No Pending Transaction Reviews
+                </h5>
+
+                <p class="text-muted mb-0">
+                    There are currently no large deposits awaiting verification.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

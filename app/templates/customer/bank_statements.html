@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Bank Statements | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <span class="section-label">BANKING SERVICES</span>
+            <h2>Bank Statements</h2>
+            <p class="text-muted">
+                Generate and download your account statements in Excel format.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+
+            <div class="dashboard-content-card">
+
+                <div class="dashboard-card-heading">
+                    <h4>Generate Statement</h4>
+                    <span class="badge bg-primary">Excel Download</span>
+                </div>
+
+                {% if accounts %}
+
+                <form method="POST"
+                      action="{{ url_for('main.download_bank_statement') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Select Bank Account
+                        </label>
+
+                        <select name="account_id"
+                                class="form-select"
+                                required>
+
+                            <option value="">Choose an account</option>
+
+                            {% for account in accounts %}
+
+                            <option value="{{ account.id }}">
+                                {{ account.account_number }}
+                                — {{ account.account_type|title }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Start Date
+                            </label>
+
+                            <input type="date"
+                                   name="start_date"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                End Date
+                            </label>
+
+                            <input type="date"
+                                   name="end_date"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Confirm Your Account Password
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               required>
+
+                        <small class="text-muted">
+                            This is a simulated authentication step
+                            for this educational banking platform.
+                        </small>
+
+                    </div>
+
+                    <div class="alert alert-warning">
+
+                        <i class="bi bi-shield-lock me-2"></i>
+
+                        Your password is verified against your existing
+                        account credentials. It is not stored by this
+                        statement process.
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        <i class="bi bi-file-earmark-excel me-2"></i>
+                        Generate Excel Statement
+
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <div class="alert alert-info">
+                    You currently have no active bank accounts available
+                    for statement generation.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="dashboard-content-card h-100">
+
+                <div class="dashboard-card-heading">
+                    <h4>Statement Information</h4>
+                </div>
+
+                <div class="mb-3">
+                    <h6>
+                        <i class="bi bi-file-earmark-excel text-success me-2"></i>
+                        Excel Format
+                    </h6>
+
+                    <p class="text-muted small">
+                        Your statement will be downloaded as an
+                        Excel workbook that you can open and analyse.
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <h6>
+                        <i class="bi bi-calendar-range text-primary me-2"></i>
+                        Flexible Period
+                    </h6>
+
+                    <p class="text-muted small">
+                        Select your preferred dates. Statement periods
+                        are limited to 366 days.
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <h6>
+                        <i class="bi bi-list-check text-warning me-2"></i>
+                        Transaction Details
+                    </h6>
+
+                    <p class="text-muted small">
+                        Statements include transaction references,
+                        descriptions, dates, debit and credit amounts,
+                        and transaction statuses.
+                    </p>
+                </div>
+
+                <div class="alert alert-info small mb-0">
+                    <strong>Simulation notice:</strong>
+                    Martoquinz Bank is an educational banking simulation.
+                    These statements are demonstration records and are
+                    not official bank statements.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}Review Large Deposit | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <span class="section-label">ADMINISTRATION</span>
+            <h2>Large Deposit Review</h2>
+
+            <p class="text-muted">
+                Examine the customer's supporting documentation.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.admin_transaction_reviews') }}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Pending Reviews
+
+        </a>
+
+    </div>
+
+
+    <!-- REVIEW STATUS -->
+    <div class="alert alert-warning">
+
+        <strong>
+            <i class="bi bi-exclamation-circle"></i>
+            Verification Pending
+        </strong>
+
+        <p class="mb-0 mt-2">
+            This deposit has not been credited to the customer's account.
+            It remains under review until an administrator completes
+            the verification process.
+        </p>
+
+    </div>
+
+
+    <!-- TRANSACTION INFORMATION -->
+    <div class="dashboard-content-card mb-4">
+
+        <h5 class="mb-4">
+            <i class="bi bi-receipt"></i>
+            Transaction Information
+        </h5>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <small class="text-muted">Transaction Reference</small>
+                <h6>{{ transaction.reference }}</h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Transaction Type</small>
+                <h6>{{ transaction.transaction_type }}</h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Deposit Amount</small>
+                <h4 class="text-primary">
+                    KES {{ "{:,.2f}".format(transaction.amount) }}
+                </h4>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Transaction Date</small>
+                <h6>
+                    {{ transaction.created_at.strftime("%d %B %Y, %H:%M") }}
+                </h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Transaction Status</small>
+                <div>
+                    <span class="badge bg-warning text-dark">
+                        {{ transaction.status }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Review Submitted</small>
+                <h6>
+                    {{ review.submitted_at.strftime("%d %B %Y, %H:%M") }}
+                </h6>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CUSTOMER INFORMATION -->
+    <div class="dashboard-content-card mb-4">
+
+        <h5 class="mb-4">
+            <i class="bi bi-person-circle"></i>
+            Customer Information
+        </h5>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <small class="text-muted">Customer Name</small>
+
+                <h6>
+                    {% if account and account.owner.profile %}
+                        {{ account.owner.profile.full_name }}
+                    {% elif account %}
+                        {{ account.owner.username }}
+                    {% else %}
+                        Unknown
+                    {% endif %}
+                </h6>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <small class="text-muted">Username</small>
+
+                <h6>
+                    {% if account and account.owner %}
+                        {{ account.owner.username }}
+                    {% else %}
+                        Unknown
+                    {% endif %}
+                </h6>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <small class="text-muted">Account Number</small>
+
+                <h6>
+                    {{ account.account_number if account else "Unavailable" }}
+                </h6>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <small class="text-muted">Account Type</small>
+
+                <h6>
+                    {{ account.account_type if account else "Unavailable" }}
+                </h6>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUPPORTING DOCUMENT -->
+    <div class="dashboard-content-card mb-4">
+
+        <h5 class="mb-3">
+            <i class="bi bi-file-earmark-check"></i>
+            Supporting Documentation
+        </h5>
+
+        {% if review.evidence_filename %}
+
+            <div class="alert alert-success">
+
+                <strong>
+                    <i class="bi bi-check-circle"></i>
+                    Document Submitted
+                </strong>
+
+                <p class="mb-0 mt-2">
+                    {{ review.evidence_filename }}
+                </p>
+
+            </div>
+
+            <a href="{{ url_for(
+                'main.admin_transaction_review_document',
+                review_id=review.id
+            ) }}"
+               class="btn btn-primary">
+
+                <i class="bi bi-download"></i>
+                Download Supporting Document
+
+            </a>
+
+        {% else %}
+
+            <div class="alert alert-danger">
+
+                <strong>
+                    <i class="bi bi-exclamation-triangle"></i>
+                    No Document Submitted
+                </strong>
+
+                <p class="mb-0 mt-2">
+                    The customer has not uploaded supporting documentation.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- CUSTOMER EXPLANATION -->
+    <div class="dashboard-content-card">
+
+        <h5 class="mb-3">
+            <i class="bi bi-chat-left-text"></i>
+            Customer Explanation
+        </h5>
+
+        {% if review.customer_note %}
+
+            <div class="border rounded p-3">
+                {{ review.customer_note }}
+            </div>
+
+        {% else %}
+
+            <p class="text-muted mb-0">
+                The customer did not provide an additional explanation.
+            </p>
+
+        {% endif %}
+
+    </div>
+    <!-- ADMINISTRATOR DECISION -->
+    <div class="dashboard-content-card mt-4">
+
+        <h5 class="mb-3">
+            <i class="bi bi-shield-check"></i>
+            Administrator Decision
+        </h5>
+
+        <div class="alert alert-info">
+            Review the supporting document before making a decision.
+            Approval will credit the deposit to the customer's account.
+            Rejection will leave the account balance unchanged.
+        </div>
+
+        <form method="POST"
+              action="{{ url_for(
+                  'main.admin_transaction_review_decision',
+                  review_id=review.id
+              ) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="mb-3">
+
+                <label for="admin_comment" class="form-label fw-semibold">
+                    Administrator Comment / Rejection Reason
+                </label>
+
+                <textarea
+                    name="admin_comment"
+                    id="admin_comment"
+                    class="form-control"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Record your verification findings. A reason is required when rejecting."
+                ></textarea>
+
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                {% if review.evidence_path and review.evidence_filename %}
+
+                    <button type="submit"
+                            name="decision"
+                            value="APPROVE"
+                            class="btn btn-success"
+                            onclick="return confirm('Approve this deposit and credit the customer account?');">
+
+                        <i class="bi bi-check-circle me-1"></i>
+                        Approve Deposit
+
+                    </button>
+
+                {% else %}
+
+                    <button type="button"
+                            class="btn btn-success"
+                            disabled
+                            title="Supporting documentation is required.">
+
+                        <i class="bi bi-check-circle me-1"></i>
+                        Approve Deposit
+
+                    </button>
+
+                {% endif %}
+
+                <button type="submit"
+                        name="decision"
+                        value="REJECT"
+                        class="btn btn-danger"
+                        onclick="return confirm('Reject this deposit review?');">
+
+                    <i class="bi bi-x-circle me-1"></i>
+                    Reject Deposit
+
+                </button>
+
+                <a href="{{ url_for('main.admin_transaction_reviews') }}"
+                   class="btn btn-outline-secondary">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

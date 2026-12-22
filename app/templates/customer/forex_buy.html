@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Buy Foreign Currency | Martoquinz Bank{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2><i class="bi bi-plus-circle me-2"></i>Buy Foreign Currency</h2>
+        <p class="text-muted">Purchase simulated foreign currency using your KES bank account.</p>
+    </div>
+
+    <div class="alert alert-warning">
+        This is an educational simulation. No real currency exchange takes place.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Forex Purchase Form</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if currencies and accounts %}
+
+            <form method="POST" action="{{ url_for('main.forex_buy') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label class="form-label">Select Foreign Currency</label>
+
+                    <select name="currency_id" class="form-select" required>
+                        <option value="">Choose currency</option>
+
+                        {% for currency in currencies %}
+                        <option value="{{ currency.id }}">
+                            {{ currency.currency_code }} -
+                            {{ currency.currency_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Debit KES Bank Account</label>
+
+                    <select name="account_id" class="form-select" required>
+                        <option value="">Choose bank account</option>
+
+                        {% for account in accounts %}
+                        <option value="{{ account.id }}">
+                            {{ account.account_number }} -
+                            {{ account.account_type }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Foreign Currency Amount</label>
+
+                    <input type="number"
+                           name="foreign_amount"
+                           class="form-control"
+                           min="0.000001"
+                           step="0.000001"
+                           placeholder="Enter amount"
+                           required>
+                    <small class="text-muted">
+                        Maximum six decimal places.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Confirm Simulated Purchase
+                </button>
+
+                <a href="{{ url_for('main.forex_dashboard') }}"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+            {% elif not currencies %}
+            <div class="alert alert-info mb-0">
+                No foreign currencies are currently available.
+            </div>
+
+            {% else %}
+            <div class="alert alert-warning mb-0">
+                You need an active individual bank account before purchasing
+                foreign currency.
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

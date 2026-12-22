@@ -159,16 +159,17 @@
                     <thead class="table-light">
 
                         <tr>
-                            <th>Loan ID</th>
-                            <th>Customer ID</th>
-                            <th>Account ID</th>
-                            <th>Principal</th>
-                            <th>Interest Rate</th>
-                            <th>Outstanding Balance</th>
-                            <th>Status</th>
-                            <th>Application Date</th>
-                            <th>Actions</th>
-                        </tr>
+    <th>Loan ID</th>
+    <th>Customer Name</th>
+    <th>Account Number</th>
+    <th>Principal</th>
+    <th>Interest Rate</th>
+    <th>Outstanding Balance</th>
+    <th>Repayment Status</th>
+    <th>Loan Status</th>
+    <th>Application Date</th>
+    <th>Actions</th>
+</tr>
 
                     </thead>
 
@@ -182,9 +183,15 @@
                                 #{{ loan.id }}
                             </td>
 
-                            <td>{{ loan.user_id }}</td>
+                            <td class="fw-semibold">
+    {{ loan_details[loan.id].customer_name }}
+</td>
 
-                            <td>{{ loan.account_id }}</td>
+<td>
+    <span class="font-monospace">
+        {{ loan_details[loan.id].account_number }}
+    </span>
+</td>
 
                             <td>
                                 KES {{ "{:,.2f}".format(loan.principal) }}
@@ -195,6 +202,51 @@
                             <td class="fw-semibold">
                                 KES {{ "{:,.2f}".format(loan.outstanding_balance) }}
                             </td>
+                            <!-- Outstanding Balance -->
+<td>
+    KES {{ "{:,.2f}".format(loan.outstanding_balance) }}
+</td>
+
+<!-- INSERT PART C HERE: REPAYMENT STATUS -->
+<td>
+
+    {% set repayment = loan_details[loan.id].repayment_status %}
+
+    {% if repayment == "Fully Repaid" %}
+
+        <span class="badge bg-success">
+            Fully Repaid
+        </span>
+
+    {% elif repayment == "Partially Repaid" %}
+
+        <span class="badge bg-info text-dark">
+            Partially Repaid
+        </span>
+
+    {% elif repayment == "Not Started" %}
+
+        <span class="badge bg-warning text-dark">
+            Not Started
+        </span>
+
+    {% elif repayment == "Not Disbursed" %}
+
+        <span class="badge bg-secondary">
+            Not Disbursed
+        </span>
+
+    {% else %}
+
+        <span class="badge bg-light text-dark">
+            Not Applicable
+        </span>
+
+    {% endif %}
+
+</td>
+
+<!-- EXISTING Loan Status column follows here -->
 
                             <td>
 
@@ -313,7 +365,7 @@
                         {% else %}
 
                         <tr>
-                            <td colspan="9"
+                            <td colspan="10"
                                 class="text-center text-muted py-4">
 
                                 <i class="bi bi-folder2-open fs-2 d-block mb-2"></i>

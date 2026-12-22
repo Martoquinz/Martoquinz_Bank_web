@@ -1,0 +1,648 @@
+
+{% extends "base.html" %}
+
+{% block title %}Forex Administration | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-currency-exchange text-warning"></i>
+                Forex Administration
+            </h2>
+            <p class="text-muted mb-0">
+                Manage virtual currencies, exchange rates and customer activity.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.admin_dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- SIMULATION NOTICE -->
+    <div class="alert alert-warning border-0 shadow-sm">
+        <strong>
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            SIMULATION PLATFORM
+        </strong>
+        <p class="mb-0 mt-1">
+            All currencies, exchange rates, balances and Forex transactions
+            are virtual demonstrations. They do not represent live market
+            quotations, real currency holdings or actual foreign-exchange services.
+        </p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted">Registered Currencies</div>
+                    <h3 class="fw-bold mb-0">{{ total_currencies }}</h3>
+                    <i class="bi bi-currency-exchange text-primary fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted">Active Currencies</div>
+                    <h3 class="fw-bold mb-0">{{ active_currencies }}</h3>
+                    <i class="bi bi-check-circle text-success fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted">Customer Forex Wallets</div>
+                    <h3 class="fw-bold mb-0">{{ total_forex_wallets }}</h3>
+                    <i class="bi bi-wallet2 text-info fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted">Forex Transactions</div>
+                    <h3 class="fw-bold mb-0">{{ total_forex_transactions }}</h3>
+                    <i class="bi bi-arrow-left-right text-warning fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REGISTER CURRENCY -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-plus-circle"></i>
+                Register New Currency
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  action="{{ url_for('main.admin_add_forex_currency') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <label class="form-label">Currency Code</label>
+                        <input type="text"
+                               name="currency_code"
+                               class="form-control text-uppercase"
+                               maxlength="3"
+                               minlength="3"
+                               placeholder="e.g. CHF"
+                               required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Currency Name</label>
+                        <input type="text"
+                               name="currency_name"
+                               class="form-control"
+                               maxlength="100"
+                               placeholder="e.g. Swiss Franc"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Currency Symbol</label>
+                        <input type="text"
+                               name="symbol"
+                               class="form-control"
+                               maxlength="10"
+                               placeholder="e.g. Fr."
+                        >
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            <i class="bi bi-plus-lg"></i>
+                            Register
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- CURRENCY MANAGEMENT -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-sliders"></i>
+                Currency Management and Exchange Rates
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if currencies %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Currency</th>
+                            <th>Symbol</th>
+                            <th>Status</th>
+                            <th>Customer Buy Rate</th>
+                            <th>Bank Buyback Rate</th>
+                            <th>Update Demonstration Rates</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for currency in currencies %}
+
+                        {% set active_rate = currency.rates
+                            |selectattr('is_active')
+                            |first %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ currency.currency_code }}</strong>
+                                <br>
+                                <small class="text-muted">
+                                    {{ currency.currency_name }}
+                                </small>
+                            </td>
+
+                            <td>{{ currency.symbol or '-' }}</td>
+
+                            <td>
+                                {% if currency.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if active_rate %}
+                                    {{ "%.4f"|format(active_rate.customer_buy_rate) }}
+                                {% else %}
+                                    <span class="text-danger">Not configured</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if active_rate %}
+                                    {{ "%.4f"|format(active_rate.bank_buyback_rate) }}
+                                {% else %}
+                                    <span class="text-danger">Not configured</span>
+                                {% endif %}
+                            </td>
+
+                            <td style="min-width: 270px;">
+
+                                {% if currency.is_active %}
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'main.admin_update_forex_rate',
+                                          currency_id=currency.id
+                                      ) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <div class="mb-2">
+                                        <label class="form-label small">
+                                            Customer Buy Rate (KES)
+                                        </label>
+
+                                        <input type="number"
+                                               name="customer_buy_rate"
+                                               class="form-control form-control-sm"
+                                               min="0.0001"
+                                               step="0.0001"
+                                               value="{{ active_rate.customer_buy_rate if active_rate else '' }}"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="form-label small">
+                                            Bank Buyback Rate (KES)
+                                        </label>
+
+                                        <input type="number"
+                                               name="bank_buyback_rate"
+                                               class="form-control form-control-sm"
+                                               min="0.0001"
+                                               step="0.0001"
+                                               value="{{ active_rate.bank_buyback_rate if active_rate else '' }}"
+                                               required>
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-primary btn-sm w-100">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                        Save New Rates
+                                    </button>
+
+                                </form>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        Activate currency to configure rates.
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'main.admin_toggle_forex_currency',
+                                          currency_id=currency.id
+                                      ) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    {% if currency.is_active %}
+
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm">
+                                            Deactivate
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="submit"
+                                                class="btn btn-outline-success btn-sm">
+                                            Activate
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-info mb-0">
+                    No currencies have been registered.
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- RATE HISTORY -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-clock-history"></i>
+                Exchange Rate History
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if rate_history %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Currency</th>
+                            <th>Customer Buy Rate</th>
+                            <th>Bank Buyback Rate</th>
+                            <th>Effective Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for rate in rate_history %}
+
+                        <tr>
+                            <td>
+                                {{ rate.currency.currency_code }}
+                            </td>
+
+                            <td>
+                                {{ "%.4f"|format(rate.customer_buy_rate) }}
+                            </td>
+
+                            <td>
+                                {{ "%.4f"|format(rate.bank_buyback_rate) }}
+                            </td>
+
+                            <td>
+                                {{ rate.effective_at.strftime('%d %b %Y, %H:%M') }}
+                            </td>
+
+                            <td>
+                                {% if rate.is_active %}
+                                    <span class="badge bg-success">Current</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Historical</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    No exchange rates have been configured.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- CUSTOMER FOREX WALLETS -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-wallet2"></i>
+                Customer Forex Wallet Monitoring
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if forex_wallets %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Customer</th>
+                            <th>Currency</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+<th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for wallet in forex_wallets %}
+
+                        <tr>
+                            <td>
+                                {{ wallet.customer.email }}
+                            </td>
+
+                            <td>
+                                {{ wallet.currency.currency_code }}
+                            </td>
+
+                            <td>
+                                {{ "%.6f"|format(wallet.balance) }}
+                            </td>
+
+                            <td>
+                                {% if wallet.status == "ACTIVE" %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ wallet.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ wallet.updated_at.strftime('%d %b %Y, %H:%M') }}
+                            </td>
+                        <td>
+    {% if wallet.status in ["ACTIVE", "SUSPENDED"] %}
+
+        {% if wallet.balance == 0 %}
+
+            <form method="POST"
+                  action="{{ url_for('main.admin_close_forex_wallet', wallet_id=wallet.id) }}"
+                  onsubmit="return confirm('Close this Forex wallet?');">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit"
+                        class="btn btn-sm btn-danger">
+                    <i class="bi bi-lock-fill me-1"></i>
+                    Close Wallet
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <span class="text-muted small">
+                Balance must be zero
+            </span>
+
+        {% endif %}
+
+    {% else %}
+
+        <span class="text-muted small">
+            No action available
+        </span>
+
+    {% endif %}
+</td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    No customer Forex wallets exist yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- FOREX TRANSACTIONS -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-arrow-left-right"></i>
+                Forex Transaction Monitoring
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if forex_transactions %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Bank Account ID</th>
+                            <th>Currency</th>
+                            <th>Type</th>
+                            <th>Foreign Amount</th>
+                            <th>Rate</th>
+                            <th>KES Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for transaction in forex_transactions %}
+
+                        <tr>
+                            <td>
+                                <small>{{ transaction.reference }}</small>
+                            </td>
+
+                            <td>
+                                {{ transaction.customer.email }}
+                            </td>
+
+                            <td>
+                                {{ transaction.account_id }}
+                            </td>
+
+                            <td>
+                                {{ transaction.currency.currency_code }}
+                            </td>
+
+                            <td>{{ transaction.transaction_type }}</td>
+
+                            <td>
+                                {{ "%.6f"|format(transaction.foreign_amount) }}
+                            </td>
+
+                            <td>
+                                {{ "%.4f"|format(transaction.exchange_rate) }}
+                            </td>
+
+                            <td>
+                                KES {{ "%.2f"|format(transaction.kes_amount) }}
+                            </td>
+
+                            <td>
+                                {% if transaction.status == "COMPLETED" %}
+                                    <span class="badge bg-success">
+                                        Completed
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ transaction.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ transaction.created_at.strftime('%d %b %Y, %H:%M') }}
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    No Forex transactions recorded yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm">
+        <strong>Administrative Reminder</strong>
+        <p class="mb-0 mt-1">
+            Exchange-rate changes create new historical records.
+            Deactivating a currency does not delete existing wallets,
+            transactions or historical rates. All records remain available
+            for demonstration and audit purposes.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

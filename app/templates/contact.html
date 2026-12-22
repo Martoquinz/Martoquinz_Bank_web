@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Information | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section section-padding">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+                WE ARE HERE TO HELP
+            </span>
+
+            <h2 class="mt-2">
+                Contact Martoquinz Bank
+            </h2>
+
+            <p class="text-muted">
+                Reach our administration and customer support
+                team through the official contact channels below.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 justify-content-center">
+
+
+            <!-- ADMINISTRATOR -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <div class="card-body p-4 text-center">
+
+                        <i class="bi bi-person-badge text-primary"
+                           style="font-size: 42px;"></i>
+
+                        <h5 class="mt-3">
+                            Administrator
+                        </h5>
+
+                        <p class="text-muted">
+                            General administration and official
+                            platform inquiries.
+                        </p>
+
+                        <a href="mailto:{{ administrator_email }}">
+                            {{ administrator_email }}
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER SUPPORT -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <div class="card-body p-4 text-center">
+
+                        <i class="bi bi-headset text-primary"
+                           style="font-size: 42px;"></i>
+
+                        <h5 class="mt-3">
+                            Customer Support
+                        </h5>
+
+                        <p class="text-muted">
+                            Assistance with account applications,
+                            transactions and platform services.
+                        </p>
+
+                        <a href="mailto:{{ support_email }}">
+                            {{ support_email }}
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TELEPHONE -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <div class="card-body p-4 text-center">
+
+                        <i class="bi bi-telephone text-primary"
+                           style="font-size: 42px;"></i>
+
+                        <h5 class="mt-3">
+                            Telephone
+                        </h5>
+
+                        <p class="text-muted">
+                            Contact the administration through
+                            our telephone line.
+                        </p>
+
+                        <a href="tel:{{ telephone }}">
+                            {{ telephone }}
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- POSTAL ADDRESS -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <div class="card-body p-4 text-center">
+
+                        <i class="bi bi-envelope-paper text-primary"
+                           style="font-size: 42px;"></i>
+
+                        <h5 class="mt-3">
+                            Postal Address
+                        </h5>
+
+                        <p class="text-muted">
+                            Official postal correspondence.
+                        </p>
+
+                        <p class="fw-semibold">
+                            {{ postal_address }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- SUPPORT CASES -->
+        <div class="card shadow-sm border-0 mt-5">
+
+            <div class="card-body p-4 text-center">
+
+                <i class="bi bi-chat-square-text text-primary"
+                   style="font-size: 38px;"></i>
+
+                <h4 class="mt-3">
+                    Need Assistance?
+                </h4>
+
+                <p class="text-muted">
+                    Registered customers can submit support cases
+                    and track responses directly through their
+                    Martoquinz Bank dashboard.
+                </p>
+
+                {% if current_user.is_authenticated and current_user.role == "customer" %}
+
+                    <a href="{{ url_for('main.create_support_ticket') }}"
+                       class="btn btn-primary me-2">
+                        Submit a Support Case
+                    </a>
+
+                    <a href="{{ url_for('main.my_support_tickets') }}"
+                       class="btn btn-outline-primary">
+                        View My Cases
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('main.login') }}"
+                       class="btn btn-primary">
+                        Customer Login
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- SIMULATION NOTICE -->
+        <div class="alert alert-info text-center mt-4">
+
+            <i class="bi bi-info-circle"></i>
+
+            Martoquinz Bank is an educational banking
+            simulation platform. Its services are simulated
+            and do not represent real banking operations.
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock %}

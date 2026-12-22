@@ -107,7 +107,7 @@
                         <select name="status" class="form-select">
                             <option value="">All Statuses</option>
 
-                            {% for item in ["COMPLETED", "PENDING", "PENDING_APPROVAL", "APPROVED", "REJECTED", "FAILED"] %}
+                            {% for item in ["COMPLETED", "PENDING", "UNDER_REVIEW", "PENDING_APPROVAL", "APPROVED", "REJECTED", "FAILED"] %}
                                 <option value="{{ item }}"
                                     {% if selected_status == item %}selected{% endif %}>
                                     {{ item }}

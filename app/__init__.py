@@ -31,9 +31,21 @@ def load_user(user_id):
     from app.models import User
 
     try:
-        return db.session.get(User, int(user_id))
+
+        user = db.session.get(User, int(user_id))
+
+        if user is None:
+            return None
+
+        # Prevent deactivated customers from continuing
+        # to use an existing authenticated session.
+        if user.role == "customer" and not user.is_active:
+            return None
+
+        return user
 
     except (TypeError, ValueError):
+
         return None
 
 

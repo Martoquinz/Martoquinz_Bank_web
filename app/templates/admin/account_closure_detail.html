@@ -1,0 +1,198 @@
+
+{% extends "base.html" %}
+
+{% block title %}Review Account Closure | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-welcome mb-4">
+            <span class="section-label">ACCOUNT ADMINISTRATION</span>
+            <h2>Review Account Closure</h2>
+            <p>Examine the customer's request before making a decision.</p>
+        </div>
+
+        <div class="dashboard-content-card">
+
+            <h5 class="mb-3">Customer Information</h5>
+
+            <div class="account-details-panel">
+
+                <div class="account-detail-row">
+                    <span>Customer Name</span>
+                    <strong>{{ profile.full_name }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Customer Username</span>
+                    <strong>{{ customer.username }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Account Number</span>
+                    <strong>{{ account.account_number }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Account Type</span>
+                    <strong>{{ account.account_type|title }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Current Balance</span>
+                    <strong>KES {{ "{:,.2f}".format(account.balance) }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Account Status</span>
+                    <strong>{{ account.status|title }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Request Date</span>
+                    <strong>{{ closure_request.requested_at.strftime('%d %B %Y, %H:%M') }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Request Status</span>
+                    <strong>{{ closure_request.status|title }}</strong>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h5>Customer's Reason</h5>
+
+            <div class="alert alert-light border">
+                {{ closure_request.reason }}
+            </div>
+
+            <hr>
+
+            <h5>Closure Eligibility Checks</h5>
+
+            <ul class="list-group mb-4">
+
+                <li class="list-group-item d-flex justify-content-between">
+                    Zero account balance
+
+                    {% if account.balance == 0 %}
+                        <span class="text-success">Satisfied</span>
+                    {% else %}
+                        <span class="text-danger">Not satisfied</span>
+                    {% endif %}
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between">
+                    Outstanding loan obligations
+
+                    {% if outstanding_loan %}
+                        <span class="text-danger">Outstanding</span>
+                    {% else %}
+                        <span class="text-success">None</span>
+                    {% endif %}
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between">
+                    Outstanding card balances
+
+                    {% if outstanding_card %}
+                        <span class="text-danger">Outstanding</span>
+                    {% else %}
+                        <span class="text-success">None</span>
+                    {% endif %}
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between">
+                    Joint account restriction
+
+                    {% if account.joint_account %}
+                        <span class="text-danger">Joint account</span>
+                    {% else %}
+                        <span class="text-success">Ordinary account</span>
+                    {% endif %}
+                </li>
+
+            </ul>
+
+            {% if closure_request.status == "PENDING" %}
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label for="admin_comment" class="form-label fw-bold">
+                        Administrator Comment
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="admin_comment"
+                        name="admin_comment"
+                        rows="4"
+                        minlength="5"
+                        maxlength="1000"
+                        required
+                        placeholder="Enter your decision and supporting remarks..."></textarea>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button
+                        type="submit"
+                        name="decision"
+                        value="APPROVE"
+                        class="btn btn-success"
+                        onclick="return confirm('Approve this account closure request?');">
+
+                        <i class="bi bi-check-circle"></i>
+                        Approve Closure
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="decision"
+                        value="REJECT"
+                        class="btn btn-danger"
+                        onclick="return confirm('Reject this account closure request?');">
+
+                        <i class="bi bi-x-circle"></i>
+                        Reject Request
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% else %}
+
+            <div class="alert alert-info">
+                This request has already been reviewed.
+
+                <hr>
+
+                <strong>Administrator Comment:</strong>
+                <p class="mb-0">{{ closure_request.admin_comment or "No comment recorded." }}</p>
+
+                <strong>Reviewed:</strong>
+                {{ closure_request.reviewed_at.strftime('%d %B %Y, %H:%M') if closure_request.reviewed_at else "Not recorded" }}
+            </div>
+
+            {% endif %}
+
+            <a href="{{ url_for('main.admin_account_closures') }}"
+               class="btn btn-outline-secondary mt-3">
+                Back to Closure Requests
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

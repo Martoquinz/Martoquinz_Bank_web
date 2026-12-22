@@ -1,0 +1,493 @@
+{% extends "base.html" %}
+
+{% block title %}Precious Metals Administration | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-gem text-warning"></i>
+                Precious Metals Administration
+            </h2>
+            <p class="text-muted mb-0">
+                Manage virtual metals, demonstration prices and customer activity.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.admin_dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- SIMULATION NOTICE -->
+    <div class="alert alert-warning border-0 shadow-sm">
+        <strong>
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            SIMULATION PLATFORM
+        </strong>
+        <p class="mb-0 mt-1">
+            All metals, quantities, prices, purchases and sales on this
+            platform are virtual demonstrations. They do not represent
+            real precious-metal ownership, custody or market quotations.
+        </p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted">Registered Metals</div>
+                    <h3 class="fw-bold mb-0">{{ total_metals }}</h3>
+                    <i class="bi bi-gem text-warning fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted">Active Metals</div>
+                    <h3 class="fw-bold mb-0">{{ active_metals }}</h3>
+                    <i class="bi bi-check-circle text-success fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted">Metal Transactions</div>
+                    <h3 class="fw-bold mb-0">
+                        {{ total_metal_transactions }}
+                    </h3>
+                    <i class="bi bi-arrow-left-right text-primary fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REGISTER METAL -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-plus-circle"></i>
+                Register New Precious Metal
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  action="{{ url_for('main.admin_add_precious_metal') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Metal Name</label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               maxlength="50"
+                               placeholder="e.g. Gold"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Symbol</label>
+                        <input type="text"
+                               name="symbol"
+                               class="form-control"
+                               maxlength="10"
+                               placeholder="e.g. XAU"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Unit</label>
+                        <input type="text"
+                               name="unit"
+                               class="form-control"
+                               value="GRAM"
+                               maxlength="20"
+                               required>
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            <i class="bi bi-plus-lg"></i>
+                            Register
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- METALS MANAGEMENT -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-sliders"></i>
+                Metal Products and Demonstration Prices
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if metals %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Metal</th>
+                            <th>Symbol</th>
+                            <th>Unit</th>
+                            <th>Status</th>
+                            <th>Customer Buy Price</th>
+                            <th>Bank Buyback Price</th>
+                            <th>Update Prices</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for metal in metals %}
+
+                        {% set active_price = metal.prices
+                            |selectattr('is_active')
+                            |sort(attribute='effective_at')
+                            |last %}
+
+                        <tr>
+
+                            <td class="fw-semibold">
+                                {{ metal.name }}
+                            </td>
+
+                            <td>{{ metal.symbol }}</td>
+
+                            <td>{{ metal.unit }}</td>
+
+                            <td>
+                                {% if metal.is_active %}
+                                    <span class="badge bg-success">
+                                        Active
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        Inactive
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if active_price %}
+                                    KES {{ "{:,.4f}".format(active_price.customer_buy_price|float) }}
+                                {% else %}
+                                    <span class="text-muted">Not set</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if active_price %}
+                                    KES {{ "{:,.4f}".format(active_price.bank_buyback_price|float) }}
+                                {% else %}
+                                    <span class="text-muted">Not set</span>
+                                {% endif %}
+                            </td>
+
+                            <td style="min-width: 280px;">
+
+                                <form method="POST"
+                                      action="{{ url_for('main.admin_update_metal_price', metal_id=metal.id) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <div class="mb-2">
+                                        <input type="number"
+                                               name="customer_buy_price"
+                                               class="form-control form-control-sm"
+                                               step="0.0001"
+                                               min="0.0001"
+                                               placeholder="Customer buy price"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <input type="number"
+                                               name="bank_buyback_price"
+                                               class="form-control form-control-sm"
+                                               step="0.0001"
+                                               min="0.0001"
+                                               placeholder="Bank buyback price"
+                                               required>
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-primary w-100">
+                                        Update Demonstration Prices
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for('main.admin_toggle_precious_metal', metal_id=metal.id) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    {% if metal.is_active %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Deactivate this metal?');">
+                                            Deactivate
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-success">
+                                            Activate
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-info mb-0">
+                    No precious metals have been registered yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- PRICE HISTORY -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-clock-history"></i>
+                Demonstration Price History
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if price_history %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Metal</th>
+                            <th>Customer Buy Price</th>
+                            <th>Bank Buyback Price</th>
+                            <th>Effective Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for price in price_history %}
+
+                        <tr>
+                            <td>{{ price.metal.name }}</td>
+
+                            <td>
+                                KES {{ "{:,.4f}".format(price.customer_buy_price|float) }}
+                            </td>
+
+                            <td>
+                                KES {{ "{:,.4f}".format(price.bank_buyback_price|float) }}
+                            </td>
+
+                            <td>
+                                {{ price.effective_at.strftime('%d %b %Y, %H:%M') }}
+                            </td>
+
+                            <td>
+                                {% if price.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Historical</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    No demonstration price records are available.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- RECENT METAL TRANSACTIONS -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-receipt"></i>
+                Recent Customer Metal Transactions
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if metal_transactions %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Metal</th>
+                            <th>Type</th>
+                            <th>Quantity (g)</th>
+                            <th>Price per Gram</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for transaction in metal_transactions %}
+
+                        <tr>
+
+                            <td>
+                                {{ transaction.created_at.strftime('%d %b %Y, %H:%M') }}
+                            </td>
+
+                            <td>
+                                <small>{{ transaction.reference }}</small>
+                            </td>
+
+                            <td>
+                                {{ transaction.customer.username if transaction.customer else 'Unknown' }}
+                            </td>
+
+                            <td>{{ transaction.metal.name }}</td>
+
+                            <td>
+                                {% if transaction.transaction_type == 'BUY' %}
+                                    <span class="badge bg-primary">BUY</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">SELL</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ "{:,.6f}".format(transaction.quantity_grams|float) }}
+                            </td>
+
+                            <td>
+                                KES {{ "{:,.4f}".format(transaction.price_per_gram|float) }}
+                            </td>
+
+                            <td class="fw-semibold">
+                                KES {{ "{:,.2f}".format(transaction.total_amount|float) }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    {{ transaction.status }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    No customer metal transactions have been recorded.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="alert alert-secondary">
+        <strong>Administrative reminder:</strong>
+        These controls manage a banking software demonstration.
+        Price entries are manually configured demonstration values,
+        not verified market quotations.
+    </div>
+
+</div>
+
+{% endblock %}

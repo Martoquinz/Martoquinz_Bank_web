@@ -85,6 +85,79 @@
                 Keep your account information confidential.
 
             </div>
+            <!-- ACCOUNT CLOSURE STATUS -->
+
+{% if closure_request %}
+
+    <div class="alert alert-info mt-4">
+
+        <h6 class="fw-bold">
+            <i class="bi bi-clock-history"></i>
+            Account Closure Request
+        </h6>
+
+        <p class="mb-2">
+            Submitted:
+            {{ closure_request.requested_at.strftime('%d %B %Y') }}
+        </p>
+
+        {% if closure_request.status == "PENDING" %}
+
+            <span class="badge bg-warning text-dark">
+                Pending Administrator Review
+            </span>
+
+            <p class="mt-2 mb-0">
+                Your closure request is awaiting review.
+            </p>
+
+        {% elif closure_request.status == "APPROVED" %}
+
+            <span class="badge bg-success">
+                Approved
+            </span>
+
+            <p class="mt-2 mb-0">
+                Your account closure has been approved.
+            </p>
+
+        {% elif closure_request.status == "REJECTED" %}
+
+            <span class="badge bg-danger">
+                Rejected
+            </span>
+
+            <p class="mt-2 mb-0">
+                Administrator comment:
+                {{ closure_request.admin_comment or "No comment provided." }}
+            </p>
+
+        {% endif %}
+
+    </div>
+
+{% elif account.status.upper() == "ACTIVE" %}
+
+    <div class="mt-4">
+
+        <h6 class="fw-bold">Account Closure</h6>
+
+        <p class="text-muted">
+            You may submit a request to close this account.
+            Administrator approval is required.
+        </p>
+
+        <a href="{{ url_for('main.request_account_closure', account_id=account.id) }}"
+           class="btn btn-outline-danger">
+
+            <i class="bi bi-lock"></i>
+            Request Account Closure
+
+        </a>
+
+    </div>
+
+{% endif %}
 
 
             <a href="{{ url_for('main.accounts') }}"

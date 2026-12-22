@@ -233,3 +233,21 @@ class Config:
     AUTO_CREATE_DB = AUTO_CREATE_DB
 
     DEBUG = not IS_PRODUCTION
+
+    # =====================================================
+    # LARGE TRANSACTION DOCUMENT STORAGE
+    # =====================================================
+
+    TRANSACTION_DOCUMENT_DIR = os.getenv(
+        "TRANSACTION_DOCUMENT_DIR",
+        str(BASE_DIR / "instance" / "transaction_documents")
+    )
+
+    MAX_CONTENT_LENGTH = 5 * 1024 * 1024
+
+    TRANSACTION_DOCUMENT_ALLOWED_EXTENSIONS = {
+        "pdf",
+        "jpg",
+        "jpeg",
+        "png"
+    }

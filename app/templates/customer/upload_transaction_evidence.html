@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Deposit Documents | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <span class="section-label">TRANSACTION VERIFICATION</span>
+            <h2>Submit Supporting Documents</h2>
+
+            <p class="text-muted">
+                Provide supporting documentation for your large deposit.
+            </p>
+        </div>
+
+        <a href="{{ url_for('main.customer_transactions') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Transaction History
+        </a>
+
+    </div>
+
+
+    <!-- TRANSACTION INFORMATION -->
+    <div class="dashboard-content-card mb-4">
+
+        <h5 class="mb-3">
+            <i class="bi bi-receipt"></i>
+            Transaction Information
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <small class="text-muted">Transaction Reference</small>
+                <h6>{{ transaction.reference }}</h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Transaction Type</small>
+                <h6>{{ transaction.transaction_type }}</h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Deposit Amount</small>
+                <h5 class="text-primary">
+                    KES {{ "{:,.2f}".format(transaction.amount) }}
+                </h5>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Transaction Status</small>
+                <div>
+                    <span class="badge bg-info text-dark">
+                        Under Review
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Submission Date</small>
+                <h6>
+                    {{ transaction.created_at.strftime("%d %B %Y, %H:%M") }}
+                </h6>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DOCUMENT UPLOAD -->
+    <div class="dashboard-content-card">
+
+        <h5 class="mb-3">
+            <i class="bi bi-file-earmark-arrow-up"></i>
+            Supporting Documentation
+        </h5>
+
+        <div class="alert alert-info">
+
+            <strong>Important information</strong>
+
+            <p class="mb-0 mt-2">
+                Your deposit is currently awaiting administrator verification.
+                The funds will not be available in your account until the
+                review process is completed.
+            </p>
+
+        </div>
+
+
+        {% if review.evidence_filename %}
+
+            <div class="alert alert-success">
+
+                <strong>Previously submitted document:</strong>
+
+                <p class="mb-0 mt-2">
+                    {{ review.evidence_filename }}
+                </p>
+
+                <small>
+                    You may submit a replacement document before
+                    administrator review is completed.
+                </small>
+
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+
+            <div class="mb-4">
+
+                <label for="evidence" class="form-label">
+                    Select Supporting Document
+                </label>
+
+                <input type="file"
+                       class="form-control"
+                       id="evidence"
+                       name="evidence"
+                       accept=".pdf,.jpg,.jpeg,.png"
+                       required>
+
+                <div class="form-text">
+                    Accepted formats: PDF, JPG, JPEG and PNG.
+                    Maximum file size: 5 MB.
+                </div>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label for="customer_note" class="form-label">
+                    Additional Explanation (Optional)
+                </label>
+
+                <textarea class="form-control"
+                          id="customer_note"
+                          name="customer_note"
+                          rows="4"
+                          maxlength="2000"
+                          placeholder="Provide any additional information about this deposit...">{{ review.customer_note or "" }}</textarea>
+
+            </div>
+
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-cloud-upload"></i>
+                    Submit Document
+
+                </button>
+
+                <a href="{{ url_for('main.customer_transactions') }}"
+                   class="btn btn-outline-secondary">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for a Bank Card | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="mb-4">
+                <a href="{{ url_for('main.dashboard') }}"
+                   class="text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-dark text-white py-4">
+
+                    <h3 class="mb-1">
+                        <i class="bi bi-credit-card-2-front"></i>
+                        Apply for a Bank Card
+                    </h3>
+
+                    <p class="mb-0 text-light">
+                        Choose a card product and link it to your bank account.
+                    </p>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        This is an educational banking simulation.
+                        All cards and transactions are fictional.
+                    </div>
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3 h-100">
+
+                                <h5>
+                                    <i class="bi bi-credit-card text-primary"></i>
+                                    Debit Card
+                                </h5>
+
+                                <p class="text-muted mb-0">
+                                    A simulated payment card linked to your
+                                    available bank account balance.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3 h-100">
+
+                                <h5>
+                                    <i class="bi bi-credit-card-2-front text-warning"></i>
+                                    Credit Card
+                                </h5>
+
+                                <p class="text-muted mb-0">
+                                    A simulated credit facility subject to
+                                    administrator approval and an assigned
+                                    credit limit.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% if accounts %}
+
+                        <form method="POST">
+
+                            {{ form.hidden_tag() }}
+
+                            <div class="mb-4">
+
+                                {{ form.account_id.label(class="form-label fw-semibold") }}
+
+                                {{ form.account_id(class="form-select") }}
+
+                                {% for error in form.account_id.errors %}
+                                    <div class="text-danger small">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                {{ form.card_type.label(class="form-label fw-semibold") }}
+
+                                {{ form.card_type(class="form-select") }}
+
+                                {% for error in form.card_type.errors %}
+                                    <div class="text-danger small">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+
+                            <div class="alert alert-warning">
+
+                                <strong>Application information</strong>
+
+                                <ul class="mb-0 mt-2">
+
+                                    <li>Applications require administrator approval.</li>
+
+                                    <li>Credit limits are assigned by the administrator.</li>
+
+                                    <li>You cannot submit duplicate pending applications for the same card type and account.</li>
+
+                                </ul>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                                <a href="{{ url_for('main.dashboard') }}"
+                                   class="btn btn-outline-secondary">
+                                    Cancel
+                                </a>
+
+                                {{ form.submit(class="btn btn-warning fw-semibold") }}
+
+                            </div>
+
+                        </form>
+
+                    {% else %}
+
+                        <div class="alert alert-warning">
+
+                            <h5>
+                                <i class="bi bi-exclamation-circle"></i>
+                                No Eligible Bank Accounts
+                            </h5>
+
+                            <p class="mb-0">
+                                You need an active bank account before
+                                applying for a bank card.
+                            </p>
+
+                        </div>
+
+                        <a href="{{ url_for('main.dashboard') }}"
+                           class="btn btn-outline-secondary">
+                            Return to Dashboard
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

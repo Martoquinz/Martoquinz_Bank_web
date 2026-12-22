@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Forex History | Martoquinz Bank{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2><i class="bi bi-clock-history me-2"></i>Forex Transaction History</h2>
+            <p class="text-muted mb-0">Review your simulated foreign currency transactions.</p>
+        </div>
+
+        <a href="{{ url_for('main.forex_dashboard') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Forex Dashboard
+        </a>
+    </div>
+
+    <div class="alert alert-warning">
+        All records displayed are simulated transactions.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            {% if transactions %}
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Reference</th>
+                            <th>Currency</th>
+                            <th>Type</th>
+                            <th>Foreign Amount</th>
+                            <th>Exchange Rate</th>
+                            <th>KES Amount</th>
+                            <th>Status</th>
+                            <th>Receipt</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>
+                                {{ transaction.created_at.strftime('%d %b %Y %H:%M') if transaction.created_at else 'N/A' }}
+                            </td>
+
+                            <td>{{ transaction.reference }}</td>
+
+                            <td>{{ transaction.currency.currency_code }}</td>
+
+                            <td>
+                                {% if transaction.transaction_type == "BUY" %}
+                                    <span class="badge bg-primary">BUY</span>
+                                {% else %}
+                                    <span class="badge bg-success">
+                                        {{ transaction.transaction_type }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ "{:,.6f}".format(transaction.foreign_amount) }}
+                            </td>
+
+                            <td>
+                                KES {{ "{:,.4f}".format(transaction.exchange_rate) }}
+                            </td>
+
+                            <td>
+                                KES {{ "{:,.2f}".format(transaction.kes_amount) }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    {{ transaction.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for('main.forex_receipt', transaction_id=transaction.id) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+            <div class="alert alert-info mb-0">
+                You have no Forex transactions yet.
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

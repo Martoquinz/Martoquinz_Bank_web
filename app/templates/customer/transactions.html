@@ -86,6 +86,10 @@
                             {% if selected_status == "PENDING" %}selected{% endif %}>
                             Pending
                         </option>
+                        <option value="UNDER_REVIEW"
+    {% if selected_status == "UNDER_REVIEW" %}selected{% endif %}>
+    Under Review
+</option>
 
                         <option value="FAILED"
                             {% if selected_status == "FAILED" %}selected{% endif %}>
@@ -146,6 +150,7 @@
                         <th>Amount</th>
                         <th>Status</th>
                         <th>Date</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -196,6 +201,10 @@
                                 <span class="badge bg-warning text-dark">
                                     Pending
                                 </span>
+                                {% elif transaction.status == "UNDER_REVIEW" %}
+                                <span class="badge bg-info text-dark">
+                                    Under Review
+                                </span>
 
                             {% else %}
 
@@ -210,6 +219,47 @@
                         <td>
                             {{ transaction.created_at.strftime("%d %b %Y, %I:%M %p") }}
                         </td>
+                        <td>
+
+    {% if transaction.transaction_type == "DEPOSIT"
+          and transaction.status == "UNDER_REVIEW" %}
+
+        {% if transaction.review_record
+              and transaction.review_record.evidence_filename %}
+
+            <a href="{{ url_for(
+                'main.upload_transaction_evidence',
+                transaction_id=transaction.id
+            ) }}"
+               class="btn btn-sm btn-outline-success">
+
+                <i class="bi bi-file-earmark-check"></i>
+                Update Documents
+
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for(
+                'main.upload_transaction_evidence',
+                transaction_id=transaction.id
+            ) }}"
+               class="btn btn-sm btn-primary">
+
+                <i class="bi bi-upload"></i>
+                Submit Documents
+
+            </a>
+
+        {% endif %}
+
+    {% else %}
+
+        <span class="text-muted">—</span>
+
+    {% endif %}
+
+</td>
 
                     </tr>
 

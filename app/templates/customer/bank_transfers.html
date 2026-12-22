@@ -1,0 +1,192 @@
+
+{% extends "base.html" %}
+
+{% block title %}Bank Transfers | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-welcome">
+
+            <div>
+                <span class="section-label">BANKING SERVICES</span>
+
+                <h2>Bank Account Transfers</h2>
+
+                <p>
+                    Transfer funds between your Martoquinz Bank accounts
+                    or to another customer's bank account.
+                </p>
+            </div>
+
+            <a href="{{ url_for('main.accounts') }}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+                My Accounts
+
+            </a>
+
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="dashboard-content-card">
+
+                    <div class="mb-4">
+
+                        <h4>
+                            <i class="bi bi-arrow-left-right"></i>
+                            Make a Bank Transfer
+                        </h4>
+
+                        <p class="text-muted">
+                            Complete the details below to initiate
+                            an internal bank transfer.
+                        </p>
+
+                    </div>
+
+                    {% if accounts %}
+
+                        <form method="POST"
+                              action="{{ url_for('main.bank_transfers') }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    Transfer From
+                                </label>
+
+                                <select name="source_account_id"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Select source account
+                                    </option>
+
+                                    {% for account in accounts %}
+
+                                        <option value="{{ account.id }}">
+
+                                            {{ account.account_type|title }}
+                                            - {{ account.account_number }}
+                                            - KES {{ "{:,.2f}".format(account.balance) }}
+
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <small class="text-muted">
+                                    Only your active accounts are displayed.
+                                </small>
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    Recipient Account Number
+                                </label>
+
+                                <input type="text"
+                                       name="recipient_account_number"
+                                       class="form-control"
+                                       placeholder="Enter recipient account number"
+                                       maxlength="30"
+                                       required>
+
+                                <small class="text-muted">
+                                    Enter the recipient's Martoquinz Bank account number.
+                                </small>
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    Amount (KES)
+                                </label>
+
+                                <input type="number"
+                                       name="amount"
+                                       class="form-control"
+                                       min="0.01"
+                                       step="0.01"
+                                       placeholder="Enter amount"
+                                       required>
+
+                            </div>
+
+                            <div class="alert alert-info">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                Please verify the recipient account number
+                                and transfer amount before submitting.
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-primary w-100">
+
+                                <i class="bi bi-send"></i>
+                                Transfer Funds
+
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <div class="alert alert-warning">
+
+                            You do not have an active bank account
+                            available for transfers.
+
+                        </div>
+
+                        <a href="{{ url_for('main.accounts') }}"
+                           class="btn btn-primary">
+
+                            View My Accounts
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <a href="{{ url_for('main.dashboard') }}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-house"></i>
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

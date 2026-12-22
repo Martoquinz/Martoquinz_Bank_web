@@ -236,158 +236,238 @@
 
     </div>
 
+<!-- ================================================= -->
+<!-- ADMINISTRATION CENTRE -->
+<!-- ================================================= -->
 
+<div class="card shadow-sm border-0 mb-4">
 
-    <!-- ================================================= -->
-    <!-- ADMINISTRATION CENTRE -->
-    <!-- ================================================= -->
+    <div class="card-body">
 
-    <div class="card shadow-sm border-0 mb-4">
+        <!-- SECTION HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <div class="card-body">
+            <div>
+                <h5 class="fw-bold mb-1">
+                    Administration Centre
+                </h5>
 
-            <div class="d-flex justify-content-between align-items-center mb-4">
+                <p class="text-muted mb-0">
+                    Manage the major operations of Martoquinz Bank.
+                </p>
+            </div>
 
-                <div>
+            <i class="bi bi-grid-3x3-gap-fill fs-2 text-primary"></i>
 
-                    <h5 class="fw-bold mb-1">
-                        Administration Centre
-                    </h5>
+        </div>
 
-                    <p class="text-muted mb-0">
-                        Manage the major operations of Martoquinz Bank.
-                    </p>
+        <!-- MANAGEMENT CARDS -->
+        <div class="row g-3">
 
-                </div>
+            <!-- CUSTOMER MANAGEMENT -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.customer_management') }}"
+                   class="btn btn-outline-primary w-100 p-4 h-100">
 
-                <i class="bi bi-grid-3x3-gap-fill fs-2 text-primary"></i>
+                    <i class="bi bi-people-fill fs-2 d-block mb-2"></i>
+
+                    <strong>Customer Management</strong>
+
+                    <small class="d-block mt-2">
+                        View customers, profiles and account status.
+                    </small>
+
+                </a>
+            </div>
+
+            <!-- CUSTOMER PROFILE DEACTIVATION -->
+            <div class="col-md-6 col-xl-3">
+
+                <a href="{{ url_for('main.admin_customer_deactivations') }}"
+                   class="btn btn-outline-danger w-100 p-4 h-100">
+
+                    <i class="bi bi-person-x-fill fs-2 d-block mb-2"></i>
+
+                    <strong>Customer Deactivation</strong>
+
+                    <small class="d-block mt-2">
+                        Review and process customer profile deactivation requests.
+                    </small>
+
+                </a>
 
             </div>
 
 
-            <div class="row g-3">
+            <!-- ACCOUNT APPLICATIONS -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.pending_account_applications') }}"
+                   class="btn btn-outline-warning w-100 p-4 h-100">
 
+                    <i class="bi bi-person-check-fill fs-2 d-block mb-2"></i>
 
-                <!-- CUSTOMER MANAGEMENT -->
+                    <strong>Account Applications</strong>
 
-                <div class="col-md-6 col-xl-3">
+                    <small class="d-block mt-2">
+                        Review and process account applications.
+                    </small>
 
-                    <a href="{{ url_for('main.customer_management') }}"
-                       class="btn btn-outline-primary w-100 p-4 h-100">
+                </a>
+            </div>
 
-                        <i class="bi bi-people-fill fs-2 d-block mb-2"></i>
+            <!-- TRANSACTION MONITORING -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_transactions') }}"
+                   class="btn btn-outline-success w-100 p-4 h-100">
 
-                        <strong>
-                            Customer Management
-                        </strong>
+                    <i class="bi bi-arrow-left-right fs-2 d-block mb-2"></i>
 
-                        <small class="d-block mt-2">
-                            View customers, profiles and account status.
-                        </small>
+                    <strong>Transaction Monitoring</strong>
 
-                    </a>
+                    <small class="d-block mt-2">
+                        Monitor deposits, withdrawals and transfers.
+                    </small>
 
-                </div>
+                </a>
+            </div>
 
+            <!-- TRANSACTION REVIEWS -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_transaction_reviews') }}"
+                   class="btn btn-outline-warning w-100 p-4 h-100">
 
+                    <i class="bi bi-file-earmark-check fs-2 d-block mb-2"></i>
 
-                <!-- ACCOUNT APPLICATIONS -->
+                    <strong>Transaction Reviews</strong>
 
-                <div class="col-md-6 col-xl-3">
+                    <small class="d-block mt-2">
+                        Verify supporting documents for large deposits.
+                    </small>
 
-                    <a href="{{ url_for('main.pending_account_applications') }}"
-                       class="btn btn-outline-warning w-100 p-4 h-100">
+                </a>
+            </div>
 
-                        <i class="bi bi-person-check-fill fs-2 d-block mb-2"></i>
+            <!-- LOAN MANAGEMENT -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_loans') }}"
+                   class="btn btn-outline-danger w-100 p-4 h-100">
 
-                        <strong>
-                            Account Applications
-                        </strong>
+                    <i class="bi bi-cash-stack fs-2 d-block mb-2"></i>
 
-                        <small class="d-block mt-2">
-                            Review and process account applications.
-                        </small>
+                    <strong>Loan Management</strong>
 
-                    </a>
+                    <small class="d-block mt-2">
+                        Review loan applications and repayments.
+                    </small>
 
-                </div>
+                </a>
+            </div>
 
+            <!-- SUPPORT CASE MANAGEMENT -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_support_tickets') }}"
+                   class="btn btn-outline-info w-100 p-4 h-100">
 
+                    <i class="bi bi-headset fs-2 d-block mb-2"></i>
 
-                <!-- TRANSACTION MONITORING -->
+                    <strong>Support Case Management</strong>
 
-                <div class="col-md-6 col-xl-3">
+                    <small class="d-block mt-2">
+                        Review customer complaints and manage service requests.
+                    </small>
 
-                    <a href="{{ url_for('main.admin_transactions') }}"
-                       class="btn btn-outline-success w-100 p-4 h-100">
+                </a>
+            </div>
 
-                        <i class="bi bi-arrow-left-right fs-2 d-block mb-2"></i>
+            <!-- BANK CARD MANAGEMENT -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_cards') }}"
+                   class="btn btn-outline-primary w-100 p-4 h-100">
 
-                        <strong>
-                            Transaction Monitoring
-                        </strong>
+                    <i class="bi bi-credit-card-2-front-fill fs-2 d-block mb-2"></i>
 
-                        <small class="d-block mt-2">
-                            Monitor deposits, withdrawals and transfers.
-                        </small>
+                    <strong>Bank Card Management</strong>
 
-                    </a>
+                    <small class="d-block mt-2">
+                        Review, approve, reject and manage debit and credit card applications.
+                    </small>
 
-                </div>
+                </a>
+            </div>
+            <!-- ACCOUNT CLOSURE MANAGEMENT -->
 
+<div class="col-md-6 col-xl-3">
 
+    <a href="{{ url_for('main.admin_account_closures') }}"
+       class="btn btn-outline-danger w-100 p-4 h-100">
 
-                <!-- LOAN MANAGEMENT -->
+        <i class="bi bi-lock-fill fs-2 d-block mb-2"></i>
 
-                <div class="col-md-6 col-xl-3">
+        <strong>Account Closure</strong>
 
-                    <a href="{{ url_for('main.admin_loans') }}"
-                       class="btn btn-outline-danger w-100 p-4 h-100">
+        <small class="d-block mt-2">
+            Review, approve and reject customer account closure requests.
+        </small>
 
-                        <i class="bi bi-cash-stack fs-2 d-block mb-2"></i>
+    </a>
 
-                        <strong>
-                            Loan Management
-                        </strong>
+</div>
 
-                        <small class="d-block mt-2">
-                            Review loan applications and repayments.
-                        </small>
+            <!-- WALLET MANAGEMENT -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_wallets') }}"
+                   class="btn btn-outline-primary w-100 p-4 h-100">
 
-                    </a>
+                    <i class="bi bi-wallet2 fs-2 d-block mb-2"></i>
 
-                </div>
+                    <strong>Wallet Management</strong>
 
+                    <small class="d-block mt-2">
+                        Monitor customer wallets, activate suspended wallets
+                        and manage wallet account status.
+                    </small>
 
+                </a>
+            </div>
 
-                <!-- SUPPORT CASE MANAGEMENT -->
+            <!-- PRECIOUS METALS MANAGEMENT -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_precious_metals') }}"
+                   class="btn btn-outline-warning w-100 p-4 h-100">
 
-                <div class="col-md-6 col-xl-3">
+                    <i class="bi bi-gem fs-2 d-block mb-2"></i>
 
-                    <a href="{{ url_for('main.admin_support_tickets') }}"
-                       class="btn btn-outline-info w-100 p-4 h-100">
+                    <strong>Precious Metals Management</strong>
 
-                        <i class="bi bi-headset fs-2 d-block mb-2"></i>
+                    <small class="d-block mt-2">
+                        Register virtual metals, manage demonstration
+                        prices and monitor customer transactions.
+                    </small>
 
-                        <strong>
-                            Support Case Management
-                        </strong>
+                </a>
+            </div>
+                        <!-- FOREX MANAGEMENT -->
+            <div class="col-md-6 col-xl-3">
+                <a href="{{ url_for('main.admin_forex') }}"
+                   class="btn btn-outline-success w-100 p-4 h-100">
 
-                        <small class="d-block mt-2">
-                            Review customer complaints and manage service requests.
-                        </small>
+                    <i class="bi bi-currency-exchange fs-2 d-block mb-2"></i>
 
-                    </a>
+                    <strong>Forex Management</strong>
 
-                </div>
+                    <small class="d-block mt-2">
+                        Register currencies, manage exchange rates
+                        and monitor customer Forex wallets and transactions.
+                    </small>
 
-
+                </a>
             </div>
 
         </div>
 
     </div>
 
+</div>
 
 
     <!-- ================================================= -->

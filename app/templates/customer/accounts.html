@@ -23,13 +23,25 @@
 
             </div>
 
-            <a href="{{ url_for('main.apply_account') }}"
-               class="btn btn-primary">
+            <div class="d-flex flex-wrap gap-2">
 
-                <i class="bi bi-plus-circle"></i>
-                Open New Account
+    <a href="{{ url_for('main.bank_transfers') }}"
+       class="btn btn-outline-primary">
 
-            </a>
+        <i class="bi bi-arrow-left-right"></i>
+        Bank Transfers
+
+    </a>
+
+    <a href="{{ url_for('main.apply_account') }}"
+       class="btn btn-primary">
+
+        <i class="bi bi-plus-circle"></i>
+        Open New Account
+
+    </a>
+
+</div>
 
         </div>
 

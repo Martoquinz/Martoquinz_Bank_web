@@ -1,0 +1,211 @@
+
+{% extends "base.html" %}
+
+{% block title %}Review Customer Deactivation | Martoquinz Bank{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-welcome mb-4">
+            <span class="section-label">CUSTOMER ADMINISTRATION</span>
+            <h2>Review Profile Deactivation</h2>
+            <p>Examine the customer's request and outstanding obligations before making a decision.</p>
+        </div>
+
+        <div class="dashboard-content-card">
+
+            <h5 class="mb-3">Customer Information</h5>
+
+            <div class="account-details-panel">
+
+                <div class="account-detail-row">
+                    <span>Customer Name</span>
+                    <strong>{{ profile.full_name if profile else "Not available" }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Username</span>
+                    <strong>{{ customer.username }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Email</span>
+                    <strong>{{ customer.email }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Customer ID</span>
+                    <strong>{{ customer.id }}</strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Login Status</span>
+                    <strong>
+                        {{ "Active" if customer.is_active else "Inactive" }}
+                    </strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Request Date</span>
+                    <strong>
+                        {{ deactivation_request.requested_at.strftime('%d %B %Y, %H:%M') if deactivation_request.requested_at else "Not recorded" }}
+                    </strong>
+                </div>
+
+                <div class="account-detail-row">
+                    <span>Request Status</span>
+                    <strong>{{ deactivation_request.status|title }}</strong>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h5>Customer's Reason</h5>
+
+            <div class="alert alert-light border">
+                {{ deactivation_request.reason }}
+            </div>
+
+            <hr>
+
+            <h5>Deactivation Eligibility Checks</h5>
+
+            {% if blockers %}
+
+                <div class="alert alert-danger">
+
+                    <strong>Approval requirements not satisfied.</strong>
+
+                    <p class="mb-2">
+                        Resolve the following issues before approval:
+                    </p>
+
+                    <ul class="mb-0">
+
+                        {% for blocker in blockers %}
+                            <li>{{ blocker }}</li>
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-success">
+                    No outstanding blockers were detected by the current checks.
+                    Complete your final administrative review before approval.
+                </div>
+
+            {% endif %}
+
+            <div class="alert alert-warning">
+
+                <strong>Important:</strong>
+
+                Approving this request disables the customer's login.
+                The customer profile, bank records, and transaction history
+                will be preserved.
+
+            </div>
+
+            {% if deactivation_request.status == "PENDING" %}
+
+            <form method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="mb-3">
+
+                    <label for="admin_comment" class="form-label fw-bold">
+                        Administrator Comment
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="admin_comment"
+                        name="admin_comment"
+                        rows="4"
+                        minlength="5"
+                        maxlength="1000"
+                        required
+                        placeholder="Enter your decision and supporting remarks..."
+                    ></textarea>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button
+                        type="submit"
+                        name="decision"
+                        value="APPROVE"
+                        class="btn btn-success"
+                        {% if blockers %}disabled{% endif %}
+                        onclick="return confirm('Approve this customer profile deactivation? The customer will lose login access.');"
+                    >
+
+                        <i class="bi bi-check-circle"></i>
+                        Approve Deactivation
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="decision"
+                        value="REJECT"
+                        class="btn btn-danger"
+                        onclick="return confirm('Reject this customer profile deactivation request?');"
+                    >
+
+                        <i class="bi bi-x-circle"></i>
+                        Reject Request
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% else %}
+
+            <div class="alert alert-info">
+
+                This request has already been reviewed.
+
+                <hr>
+
+                <strong>Administrator Comment:</strong>
+
+                <p class="mb-2">
+                    {{ deactivation_request.admin_comment or "No comment recorded." }}
+                </p>
+
+                <strong>Reviewed:</strong>
+
+                {{ deactivation_request.reviewed_at.strftime('%d %B %Y, %H:%M') if deactivation_request.reviewed_at else "Not recorded" }}
+
+            </div>
+
+            {% endif %}
+
+            <a href="{{ url_for('main.admin_customer_deactivations') }}"
+               class="btn btn-outline-secondary mt-3">
+
+                Back to Deactivation Requests
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+
+{% block title %}Forex Services | Martoquinz Bank{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2><i class="bi bi-currency-exchange me-2"></i>Forex Services</h2>
+            <p class="text-muted mb-0">Manage your simulated foreign currency wallets.</p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+    </div>
+
+    <div class="alert alert-warning">
+        <strong>Simulation Notice:</strong>
+        All foreign currency balances, exchange rates and transactions
+        displayed here are for educational demonstration only.
+        No actual foreign exchange is executed.
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-wallet2 fs-2 text-primary"></i>
+                    <h5 class="mt-3">My Forex Wallets</h5>
+                    <h3>{{ wallets|length }}</h3>
+                    <span class="text-muted">Registered wallets</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-globe fs-2 text-success"></i>
+                    <h5 class="mt-3">Available Currencies</h5>
+                    <h3>{{ currencies|length }}</h3>
+                    <span class="text-muted">Supported currencies</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-arrow-left-right fs-2 text-warning"></i>
+                    <h5 class="mt-3">Forex Transactions</h5>
+                    <a href="{{ url_for('main.forex_history') }}"
+                       class="btn btn-sm btn-outline-primary mt-2">
+                        View Transaction History
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{{ url_for('main.forex_buy') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i> Buy Foreign Currency
+        </a>
+
+        <a href="{{ url_for('main.forex_sell') }}" class="btn btn-success">
+            <i class="bi bi-arrow-left-right me-1"></i> Sell Foreign Currency
+        </a>
+
+        <a href="{{ url_for('main.forex_history') }}" class="btn btn-outline-dark">
+            <i class="bi bi-clock-history me-1"></i> Transaction History
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">My Foreign Currency Wallets</h5>
+        </div>
+
+        <div class="card-body">
+            {% if wallets %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th>Currency Name</th>
+                            <th>Available Balance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for wallet in wallets %}
+                        <tr>
+                            <td>
+                                <strong>{{ wallet.currency.currency_code }}</strong>
+                            </td>
+
+                            <td>{{ wallet.currency.currency_name }}</td>
+
+                            <td>
+                                {{ wallet.currency.symbol or wallet.currency.currency_code }}
+                                {{ "{:,.6f}".format(wallet.balance) }}
+                            </td>
+
+                            <td>
+                                {% if wallet.status == "ACTIVE" %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ wallet.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="alert alert-info mb-0">
+                You do not have any foreign currency wallets yet.
+                Use Buy Foreign Currency to create your first wallet.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Available Exchange Rates</h5>
+        </div>
+
+        <div class="card-body">
+            {% if currencies %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th>Currency Name</th>
+                            <th>Customer Buy Rate</th>
+                            <th>Bank Buyback Rate</th>
+                            <th>Rate Updated</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for currency in currencies %}
+                        {% set rate = rates.get(currency.id) %}
+
+                        <tr>
+                            <td><strong>{{ currency.currency_code }}</strong></td>
+                            <td>{{ currency.currency_name }}</td>
+
+                            {% if rate %}
+                            <td>KES {{ "{:,.4f}".format(rate.customer_buy_rate) }}</td>
+                            <td>KES {{ "{:,.4f}".format(rate.bank_buyback_rate) }}</td>
+                            <td>{{ rate.effective_at.strftime('%d %b %Y %H:%M') if rate.effective_at else 'N/A' }}</td>
+                            {% else %}
+                            <td colspan="3">
+                                <span class="badge bg-warning text-dark">
+                                    Rate not yet configured
+                                </span>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="alert alert-info mb-0">
+                No currencies are currently available.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+

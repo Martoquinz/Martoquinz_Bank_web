@@ -32,81 +32,104 @@
             <form method="POST">
 
                 {{ form.hidden_tag() }}
+<!-- ACCOUNT OWNERSHIP -->
 
-                <!-- ACCOUNT TYPE -->
+<div class="mb-4">
 
-                <div class="mb-4">
+    {{ form.account_ownership.label(class="form-label") }}
 
-                    {{ form.account_type.label(class="form-label") }}
+    {{ form.account_ownership(
+        class="form-select form-select-lg",
+        id="account_ownership"
+    ) }}
 
-                    {{ form.account_type(class="form-select form-select-lg",
-                       id="account_type") }}
+    {% for error in form.account_ownership.errors %}
+        <div class="text-danger small">
+            {{ error }}
+        </div>
+    {% endfor %}
 
-                    {% for error in form.account_type.errors %}
+</div>
 
-                        <div class="text-danger small">
-                            {{ error }}
-                        </div>
 
-                    {% endfor %}
+<!-- ACCOUNT TYPE -->
 
+<div class="mb-4">
+
+    {{ form.account_type.label(class="form-label") }}
+
+    {{ form.account_type(
+        class="form-select form-select-lg",
+        id="account_type"
+    ) }}
+
+    {% for error in form.account_type.errors %}
+        <div class="text-danger small">
+            {{ error }}
+        </div>
+    {% endfor %}
+
+</div>
+
+
+<!-- JOINT ACCOUNT DETAILS -->
+
+<div id="joint_account_section"
+     class="card border-primary mb-4"
+     style="display: none;">
+
+    <div class="card-body">
+
+        <h5 class="card-title">
+            <i class="bi bi-people-fill"></i>
+            Joint Account Details
+        </h5>
+
+        <p class="text-muted">
+            Enter the details of all additional joint account holders.
+        </p>
+
+        <div class="mb-3">
+
+            {{ form.joint_member_details.label(class="form-label") }}
+
+            {{ form.joint_member_details(
+                class="form-control",
+                rows="6",
+                placeholder="Full Name | National ID | Phone | Email"
+            ) }}
+
+            {% for error in form.joint_member_details.errors %}
+                <div class="text-danger small">
+                    {{ error }}
                 </div>
+            {% endfor %}
 
+            <small class="text-muted">
+                Enter one additional member per line using this format:
+                Full Name | National ID | Phone | Email.
+                You can add three or more members.
+            </small>
 
-                <!-- ACCOUNT INFORMATION -->
+        </div>
 
-                <div class="account-type-information mb-4">
+        <div class="mb-3">
 
-                    <h5>Account Information</h5>
+            {{ form.approval_rule.label(class="form-label") }}
 
-                    <div class="account-option">
+            {{ form.approval_rule(class="form-select") }}
 
-                        <i class="bi bi-piggy-bank"></i>
-
-                        <div>
-                            <strong>Savings Account</strong>
-
-                            <p>
-                                Designed for customers interested in
-                                saving and managing personal funds.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="account-option">
-
-                        <i class="bi bi-building"></i>
-
-                        <div>
-                            <strong>Current Account</strong>
-
-                            <p>
-                                Designed for regular transactions and
-                                everyday banking activities.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="account-option">
-
-                        <i class="bi bi-wallet2"></i>
-
-                        <div>
-                            <strong>Normal Account</strong>
-
-                            <p>
-                                A general-purpose account for everyday
-                                banking needs.
-                            </p>
-                        </div>
-
-                    </div>
-
+            {% for error in form.approval_rule.errors %}
+                <div class="text-danger small">
+                    {{ error }}
                 </div>
+            {% endfor %}
 
+        </div>
 
+    </div>
+
+</div>
                 <!-- OPENING DEPOSIT REQUIREMENT -->
 
                 <div class="card border-primary mb-4">
@@ -193,20 +216,21 @@
 
 <script>
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const accountType = document.getElementById("account_type");
 
+    const accountOwnership = document.getElementById("account_ownership");
+
+    const jointSection = document.getElementById("joint_account_section");
+
     const minimumDeposit = document.getElementById("minimum_deposit");
 
     const depositRequirements = {
-
         "normal": 200,
-
         "savings": 500,
-
         "current": 2000
-
     };
 
     function updateMinimumDeposit() {
@@ -223,12 +247,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    function updateOwnershipSection() {
+
+        jointSection.style.display =
+            accountOwnership.value === "joint" ? "block" : "none";
+
+    }
+
     accountType.addEventListener("change", updateMinimumDeposit);
+
+    accountOwnership.addEventListener("change", updateOwnershipSection);
 
     updateMinimumDeposit();
 
-});
+    updateOwnershipSection();
 
+});
 </script>
 
 {% endblock %}
